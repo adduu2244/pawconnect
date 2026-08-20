@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+    <!-- Shelter Command Header -->
+    <div class="card card-custom p-4 mb-4 bg-white">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <span class="badge bg-success-subtle text-success fw-bold px-3 py-1 rounded-pill">Shelter Management</span>
+                <h3 class="fw-bold mt-1 mb-0">{{ shelter.name if shelter else 'Animal Welfare Command Center' }}</h3>
+                <small class="text-muted"><i class="fas fa-map-marker-alt text-danger me-1"></i> {{ shelter.address if shelter else 'Mumbai, Maharashtra' }}</small>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('add_pet') }}" class="btn btn-primary rounded-pill fw-bold">
+                    <i class="fas fa-plus me-1"></i> List New Pet
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card card-custom p-3 text-center">
+                <div class="fs-3 fw-bold text-primary">{{ pets|length }}</div>
+                <div class="small text-muted">Total Pets Listed</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card card-custom p-3 text-center">
+                <div class="fs-3 fw-bold text-warning">{{ adoption_requests|length }}</div>
+                <div class="small text-muted">Adoption Applications</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card card-custom p-3 text-center">
+                <div class="fs-3 fw-bold text-danger">{{ rescues|length }}</div>
+                <div class="small text-muted">Rescue Alerts</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card card-custom p-3 text-center">
+                <div class="fs-3 fw-bold text-success">{{ shelter.current_occupancy if shelter else 20 }} / {{ shelter.capacity if shelter else 50 }}</div>
+                <div class="small text-muted">Shelter Capacity</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs for Managing Requests & Pets -->
+    <ul class="nav nav-tabs mb-4" id="shelterTabs" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active fw-bold" data-bs-toggle="tab" data-bs-target="#adoptions-tab">
+                <i class="fas fa-heart text-danger me-1"></i> Adoption Applications ({{ adoption_requests|length }})
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#rescues-tab">
+                <i class="fas fa-ambulance text-danger me-1"></i> Rescue Dispatches ({{ rescues|length }})
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#pets-tab">
+                <i class="fas fa-paw text-primary me-1"></i> My Pet Listings ({{ pets|length }})
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="shelterTabContent">
+        <!-- 1. Adoption Requests -->
+        <div class="tab-pane fade show active" id="adoptions-tab">
+            <div class="card card-custom p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>App ID</th>
+                                <th>Pet</th>
+                                <th>Applicant</th>
+                                <th>Housing / Yard</th>
+                                <th>Experience</th>
+                                <th>Status</th>
+                                <th>Update Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for req in adoption_requests %}
+                                <tr>
+                                    <td><strong>#{{ req.id }}</strong></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="{{ req.pet.image_url if req.pet else '/static/img/default-avatar.png' }}" class="rounded-circle" style="width: 35px; height: 35px; object-fit: cover;">
+                                            <strong>{{ req.pet.name if req.pet else 'Pet' }}</strong>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <strong>{{ req.full_name }}</strong><br>
+                                        <span class="text-muted">{{ req.phone }} • {{ req.city }}</span>
+                                    </td>
+                                    <td>{{ req.housing_type }} ({{ 'Yard' if req.has_yard else 'No Yard' }})</td>
+                                    <td>{{ req.pet_experience_years }} yrs</td>
+                                    <td>
+                                        <span class="badge bg-{% if req.status in ['approved', 'completed'] %}success{% elif req.status == 'rejected' %}danger{% else %}warning text-dark{% endif %} text-uppercase">
+                                            {{ req.status.replace('_', ' ') }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <form method="POST" action="{{ url_for('update_adoption_status', request_id=req.id) }}" class="d-flex gap-1">
+                                            <select name="status" class="form-select form-select-sm" style="width: 120px;">
+                                                <option value="pending" {% if req.status == 'pending' %}selected{% endif %}>Pending</option>
+                                                <option value="under_review" {% if req.status == 'under_review' %}selected{% endif %}>Review</option>
+                                                <option value="approved" {% if req.status == 'approved' %}selected{% endif %}>Approve</option>
+                                                <option value="completed" {% if req.status == 'completed' %}selected{% endif %}>Completed</option>
+                                                <option value="rejected" {% if req.status == 'rejected' %}selected{% endif %}>Reject</option>
+                                            </select>
+                                            <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Rescue Dispatches -->
+        <div class="tab-pane fade" id="rescues-tab">
+            <div class="card card-custom p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Mission #</th>
+                                <th>Animal</th>
+                                <th>Location & Landmark</th>
+                                <th>Reporter</th>
+                                <th>Urgency</th>
+                                <th>Current Status</th>
+                                <th>Dispatch Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in rescues %}
+                                <tr>
+                                    <td><strong>#{{ r.id }}</strong></td>
+                                    <td>{{ r.animal_type }} - {{ r.report_type }}</td>
+                                    <td>{{ r.location_address }}</td>
+                                    <td>{{ r.reporter_name }} ({{ r.reporter_phone }})</td>
+                                    <td><span class="badge badge-{{ r.urgency }}">{{ r.urgency }}</span></td>
+                                    <td><span class="badge bg-primary text-uppercase">{{ r.status.replace('_', ' ') }}</span></td>
+                                    <td>
+                                        <a href="{{ url_for('shelter_rescue_detail', rescue_id=r.id) }}" class="btn btn-sm btn-outline-danger rounded-pill">
+                                            <i class="fas fa-edit me-1"></i> Update Log
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Pets Listing Management -->
+        <div class="tab-pane fade" id="pets-tab">
+            <div class="card card-custom p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Pet</th>
+                                <th>Species / Breed</th>
+                                <th>Age & Gender</th>
+                                <th>Vaccination</th>
+                                <th>Status</th>
+                                <th>View</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in pets %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="{{ p.image_url }}" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                                            <strong>{{ p.name }}</strong>
+                                        </div>
+                                    </td>
+                                    <td>{{ p.species }} • {{ p.breed }}</td>
+                                    <td>{{ p.age_display }} • {{ p.gender }}</td>
+                                    <td><span class="badge bg-success-subtle text-success">{{ p.vaccination_status }}</span></td>
+                                    <td><span class="badge badge-{{ p.status }}">{{ p.status }}</span></td>
+                                    <td><a href="{{ url_for('pet_detail', pet_id=p.id) }}" class="btn btn-sm btn-outline-primary rounded-pill">View Profile</a></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 54" width="170" height="54" fill="none">
+  <!-- 'paw' text in rich vibrant blue -->
+  <text x="0" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="31" font-weight="900" fill="#1867e6" letter-spacing="-0.8">paw</text>
+
+  <!-- Heart outline intertwined with w -->
+  <g transform="translate(68, 6)">
+    <!-- Heart outline in coral pink/red -->
+    <path d="M 14,8 C 14,2 7,0 3.5,4.5 C 0,9 3.5,15 14,25 C 24.5,15 28,9 24.5,4.5 C 21,0 14,2 14,8 Z" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    
+    <!-- Cute teal paw print on top right lobe -->
+    <g transform="translate(25, 0) scale(0.62)">
+      <!-- Main pad -->
+      <ellipse cx="0" cy="5" rx="5.5" ry="4.5" fill="#00bba6"/>
+      <!-- 4 Toes -->
+      <circle cx="-6.5" cy="-2.5" r="2.5" fill="#00bba6"/>
+      <circle cx="-2.5" cy="-6.5" r="2.6" fill="#00bba6"/>
+      <circle cx="3" cy="-6.5" r="2.6" fill="#00bba6"/>
+      <circle cx="7" cy="-2.5" r="2.5" fill="#00bba6"/>
+    </g>
+  </g>
+
+  <!-- 'Connect' text in emerald teal below -->
+  <text x="14" y="48" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="23" font-weight="800" fill="#059669" letter-spacing="-0.4">Connect</text>
+</svg>

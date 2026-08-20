@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card card-custom p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-1 rounded-pill">Application Tracker</span>
+                    <h3 class="fw-bold mt-2">Adoption Request #{{ req.id }}</h3>
+                    <p class="text-muted small">Real-time status tracking for your pet adoption application</p>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 border mb-4">
+                    <img src="{{ req.pet.image_url if req.pet else '/static/img/default-avatar.png' }}" alt="Pet" class="rounded-circle" style="width: 65px; height: 65px; object-fit: cover;">
+                    <div>
+                        <h5 class="fw-bold mb-0">{{ req.pet.name if req.pet else 'Pet' }}</h5>
+                        <p class="small text-muted mb-0">{{ req.pet.breed if req.pet else '' }} • {{ req.pet.species if req.pet else '' }}</p>
+                        <small class="text-secondary">Applicant: {{ req.full_name }} ({{ req.email }})</small>
+                    </div>
+                </div>
+
+                <div class="tracking-steps">
+                    <div class="tracking-step completed">
+                        <div class="step-icon"><i class="fas fa-file-check"></i></div>
+                        <div class="step-title">Submitted</div>
+                        <div class="step-date">{{ req.created_at.strftime('%d %b') if req.created_at else '' }}</div>
+                    </div>
+                    <div class="tracking-step {% if req.status in ['under_review', 'approved', 'completed'] %}completed{% elif req.status == 'pending' %}active{% endif %}">
+                        <div class="step-icon"><i class="fas fa-search"></i></div>
+                        <div class="step-title">Shelter Review</div>
+                        <div class="step-date">{% if req.status != 'pending' %}In Progress{% endif %}</div>
+                    </div>
+                    <div class="tracking-step {% if req.status in ['approved', 'completed'] %}completed{% elif req.status == 'under_review' %}active{% endif %}">
+                        <div class="step-icon"><i class="fas fa-handshake"></i></div>
+                        <div class="step-title">Interaction & Approval</div>
+                    </div>
+                    <div class="tracking-step {% if req.status == 'completed' %}completed{% elif req.status == 'approved' %}active{% endif %}">
+                        <div class="step-icon"><i class="fas fa-home-heart"></i></div>
+                        <div class="step-title">Home Handover</div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-3 {% if req.status == 'approved' or req.status == 'completed' %}bg-success-subtle border border-success{% elif req.status == 'rejected' %}bg-danger-subtle border border-danger{% else %}bg-light border{% endif %} mb-4">
+                    <h6 class="fw-bold mb-2">Current Status: <span class="text-uppercase">{{ req.status.replace('_', ' ') }}</span></h6>
+                    <p class="small mb-2">
+                        {% if req.status == 'pending' %}
+                            Your application is in queue and assigned to the guardian NGO. You will receive an update soon.
+                        {% elif req.status == 'under_review' %}
+                            The shelter team is currently reviewing your living situation and will reach out for a quick interaction.
+                        {% elif req.status == 'approved' %}
+                            🎉 Congratulations! Your adoption request is APPROVED. The shelter will arrange your meet & greet and handover.
+                        {% elif req.status == 'completed' %}
+                            🌟 Adoption finalized! Welcome your companion to their forever home.
+                        {% elif req.status == 'rejected' %}
+                            We are sorry, this application could not be approved for this specific pet's needs. We encourage you to browse other available pets!
+                        {% endif %}
+                    </p>
+                    {% if req.shelter_notes %}
+                        <div class="small mt-2 p-2 bg-white rounded border"><strong>Shelter Note:</strong> {{ req.shelter_notes }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="text-center">
+                    <a href="{{ url_for('user_profile') }}" class="btn btn-primary rounded-pill px-4">View All My Requests</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

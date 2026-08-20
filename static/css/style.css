@@ -1,0 +1,605 @@
+/* ==========================================================================
+   PawConnect - Modern Animal Welfare & Rescue Theme
+   Exact Match to UI Mockup
+   ========================================================================== */
+
+:root {
+    --primary: #1867e6;
+    --primary-dark: #1251bc;
+    --primary-light: #e0edff;
+    --secondary: #059669;
+    --secondary-light: #dcfce7;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --danger: #ea2e3b;
+    --danger-light: #fee2e2;
+    --dark: #0f172a;
+    --light: #f8fafc;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --text-muted: #64748b;
+    --radius-lg: 1.25rem;
+    --radius-md: 0.85rem;
+    --radius-sm: 0.5rem;
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.06);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08);
+    --shadow-lg: 0 12px 25px -4px rgb(0 0 0 / 0.1);
+    --shadow-hover: 0 20px 30px -6px rgb(0 0 0 / 0.12);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #1e293b;
+    background-color: #f4f7fb;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   Top Navbar
+   ========================================================================== */
+.header-nav {
+    background: #ffffff;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+.navbar-brand {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+.navbar-brand:hover {
+    transform: translateY(-1px);
+}
+.navbar-logo-img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Nav Item Buttons */
+.nav-pill-btn {
+    background-color: #e0edff !important;
+    color: #1867e6 !important;
+    font-weight: 700 !important;
+    font-size: 0.92rem;
+    border-radius: 50rem;
+    padding: 0.42rem 1.15rem !important;
+    transition: all 0.2s ease;
+}
+.nav-pill-btn:hover {
+    background-color: #cfe2ff !important;
+}
+
+.nav-plain-btn {
+    color: #334155 !important;
+    font-weight: 600 !important;
+    font-size: 0.92rem;
+    border-radius: 50rem;
+    padding: 0.42rem 0.95rem !important;
+    transition: all 0.2s ease;
+}
+.nav-plain-btn:hover, .nav-plain-btn.active {
+    color: #1867e6 !important;
+    background-color: #f1f5f9;
+}
+
+/* Right Nav Buttons */
+.btn-emergency-sos {
+    background-color: #ffffff;
+    border: 1.5px solid #ea2e3b;
+    color: #ea2e3b;
+    font-size: 0.92rem;
+    transition: all 0.2s ease;
+}
+.btn-emergency-sos:hover {
+    background-color: #ea2e3b;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(234, 46, 59, 0.25);
+}
+
+.btn-signin {
+    background-color: #ffffff;
+    border: 1.5px solid #1867e6;
+    color: #1867e6;
+    font-size: 0.92rem;
+    transition: all 0.2s ease;
+}
+.btn-signin:hover {
+    background-color: #1867e6;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(24, 103, 230, 0.25);
+}
+
+.btn-signup {
+    background-color: #1867e6;
+    border: 1.5px solid #1867e6;
+    color: #ffffff;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 12px rgba(24, 103, 230, 0.28);
+    transition: all 0.2s ease;
+}
+.btn-signup:hover {
+    background-color: #1251bc;
+    border-color: #1251bc;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+
+/* ==========================================================================
+   Curved Hero Section
+   ========================================================================== */
+.hero-container-wrapper {
+    max-width: 1360px;
+    margin: 0 auto;
+    width: 100%;
+}
+.hero-curved-section {
+    background: linear-gradient(115deg, #1254ec 0%, #1866ed 40%, #039dc6 78%, #00bca8 100%);
+    border-radius: 36px;
+    position: relative;
+    overflow: hidden;
+    padding: 3.2rem 1.5rem 4.6rem;
+    box-shadow: 0 15px 35px -10px rgba(18, 84, 236, 0.35);
+}
+
+.hero-headline {
+    font-size: 3.3rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+@media (max-width: 991px) {
+    .hero-headline { font-size: 2.5rem; }
+}
+@media (max-width: 575px) {
+    .hero-headline { font-size: 2rem; }
+}
+
+.hero-heart-accent {
+    color: #fb7185;
+    font-size: 1.7rem;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+    position: relative;
+    top: -4px;
+}
+.hero-heart-accent .mini-paw {
+    font-size: 0.85rem;
+    margin-left: 0.25rem;
+    color: #f43f5e;
+}
+
+.hero-subtext {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 530px;
+    font-weight: 400;
+}
+
+/* Hero Action Buttons */
+.btn-hero-adopt {
+    background-color: #ffffff;
+    color: #1867e6;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0.72rem 1.6rem;
+    border-radius: 50rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    border: none;
+    transition: all 0.2s ease;
+}
+.btn-hero-adopt:hover {
+    background-color: #f8fafc;
+    color: #1251bc;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+.btn-hero-rescue {
+    background-color: #ea2e3b;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0.72rem 1.6rem;
+    border-radius: 50rem;
+    box-shadow: 0 6px 18px rgba(234, 46, 59, 0.35);
+    border: none;
+    transition: all 0.2s ease;
+}
+.btn-hero-rescue:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(234, 46, 59, 0.45);
+}
+
+.btn-hero-ai {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0.68rem 1.6rem;
+    border-radius: 50rem;
+    transition: all 0.2s ease;
+}
+.btn-hero-ai:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Hero Image Card */
+.hero-image-card-box {
+    border: 5px solid #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    max-width: 530px;
+    width: 100%;
+    transition: transform 0.3s ease;
+}
+.hero-image-card-box:hover {
+    transform: translateY(-3px);
+}
+.hero-card-img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Floating Pill Badge on Hero Image */
+.hero-floating-pill-badge {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    background-color: #ffffff;
+    border-radius: 50rem;
+    padding: 0.55rem 1.15rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    color: #0f172a;
+    font-size: 0.92rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+}
+
+/* Decorative paw print in hero background */
+.hero-deco-paw {
+    position: absolute;
+    bottom: 25px;
+    left: 45%;
+    color: rgba(255, 255, 255, 0.12);
+    font-size: 4rem;
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   Statistics Impact Float Card
+   ========================================================================== */
+.stats-floating-card {
+    background: #ffffff;
+    border-radius: 26px !important;
+    box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.08) !important;
+    border: 1px solid #edf2f7 !important;
+}
+
+.stats-icon-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+.icon-circle-blue { background-color: #e0edff; color: #1867e6; }
+.icon-circle-green { background-color: #dcfce7; color: #059669; }
+.icon-circle-red { background-color: #fee2e2; color: #ea2e3b; }
+.icon-circle-orange { background-color: #fef3c7; color: #d97706; }
+
+.stats-number {
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+.stats-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+@media (min-width: 992px) {
+    .border-end-lg {
+        border-right: 1px solid #e2e8f0;
+    }
+}
+
+
+/* ==========================================================================
+   Cards & Other Components
+   ========================================================================== */
+.card-custom {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+}
+.card-custom:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pet-img-container {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    background-color: #f1f5f9;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+}
+.pet-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-custom:hover .pet-img-container img {
+    transform: scale(1.05);
+}
+.card-custom:hover .pet-img-container img {
+    transform: scale(1.06);
+}
+
+.pet-status-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 50rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    backdrop-filter: blur(4px);
+}
+.pet-species-badge {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(15, 23, 42, 0.75);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50rem;
+}
+
+.badge-available { background-color: #10b981; color: white; }
+.badge-pending { background-color: #f59e0b; color: white; }
+.badge-adopted { background-color: #6b7280; color: white; }
+.badge-critical { background-color: #ef4444; color: white; }
+.badge-high { background-color: #f97316; color: white; }
+.badge-medium { background-color: #eab308; color: #1e293b; }
+.badge-low { background-color: #3b82f6; color: white; }
+
+
+/* ==========================================================================
+   PawBuddy Floating Assistant Button & Chatbot Widget
+   ========================================================================== */
+.pawbuddy-bubble-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: #1867e6;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px -4px rgba(24, 103, 230, 0.55);
+    cursor: pointer;
+    z-index: 1050;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border: 3px solid #ffffff;
+}
+.pawbuddy-bubble-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 14px 30px -4px rgba(24, 103, 230, 0.7);
+}
+.pawbuddy-bubble-btn i {
+    font-size: 1.7rem;
+}
+
+.pawbuddy-chat-window {
+    position: fixed;
+    bottom: 98px;
+    right: 25px;
+    width: 390px;
+    height: 560px;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 120px);
+    background: white;
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.25);
+    z-index: 1049;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pawbuddy-chat-window.open {
+    display: flex;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.chat-header {
+    background: linear-gradient(135deg, #1254ec 0%, #1866ed 100%);
+    color: white;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.chat-body {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    background-color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.chat-msg {
+    max-width: 85%;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    word-break: break-word;
+}
+.chat-msg.bot {
+    align-self: flex-start;
+    background: white;
+    color: #1e293b;
+    border-bottom-left-radius: 0.25rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow-sm);
+}
+.chat-msg.user {
+    align-self: flex-end;
+    background: #1867e6;
+    color: white;
+    border-bottom-right-radius: 0.25rem;
+}
+.chat-footer {
+    padding: 0.75rem;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+}
+.quick-prompts {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+}
+.quick-prompt-btn {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 50rem;
+    color: #334155;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.quick-prompt-btn:hover {
+    background: #e2e8f0;
+    color: #1867e6;
+}
+
+/* Map Containers */
+#rescue-map, #shelters-map {
+    height: 380px;
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+    background: #0f172a;
+    color: #94a3b8;
+}
+footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+footer a:hover {
+    color: #38bdf8;
+}
+
+/* ==========================================================================
+   PawBuddy AI Studio Banner & Tabs
+   ========================================================================== */
+.pawbuddy-studio-hero {
+    background: linear-gradient(115deg, #1254ec 0%, #1866ed 40%, #039dc6 78%, #00bca8 100%) !important;
+    border-radius: 28px;
+    color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 15px 35px -10px rgba(18, 84, 236, 0.35);
+}
+
+.badge-studio-pill {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    font-weight: 700;
+    font-size: 0.88rem;
+    border-radius: 50rem;
+    padding: 0.4rem 1.15rem;
+}
+
+.studio-robot-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1867e6;
+    font-size: 2.6rem;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.22);
+    border: 4px solid rgba(255, 255, 255, 0.65);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.studio-robot-avatar:hover {
+    transform: scale(1.08) rotate(6deg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.studio-deco-watermark {
+    position: absolute;
+    right: 40px;
+    bottom: -20px;
+    font-size: 11rem;
+    color: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    z-index: 1;
+}
+
+#aiTabs .nav-link {
+    color: #475569;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+#aiTabs .nav-link.active {
+    background: #1867e6;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(24, 103, 230, 0.3);
+}
+#aiTabs .nav-link.active i {
+    color: #ffffff !important;
+}

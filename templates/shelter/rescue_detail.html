@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card card-custom p-4 p-md-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <span class="badge bg-danger-subtle text-danger fw-bold px-3 py-1 rounded-pill">Dispatch Controller</span>
+                        <h3 class="fw-bold mt-1 mb-0">Rescue Mission #{{ rescue.id }}</h3>
+                    </div>
+                    <a href="{{ url_for('shelter_dashboard') }}" class="btn btn-outline-secondary btn-sm rounded-pill">Back to Dashboard</a>
+                </div>
+
+                <div class="p-3 bg-light rounded-3 border mb-4">
+                    <div class="row g-2 small">
+                        <div class="col-6"><strong>Animal:</strong> {{ rescue.animal_type }} ({{ rescue.report_type }})</div>
+                        <div class="col-6"><strong>Urgency:</strong> <span class="badge badge-{{ rescue.urgency }}">{{ rescue.urgency }}</span></div>
+                        <div class="col-12"><strong>Location:</strong> {{ rescue.location_address }} (Landmark: {{ rescue.landmark or 'None' }})</div>
+                        <div class="col-12"><strong>Reporter:</strong> {{ rescue.reporter_name }} • {{ rescue.reporter_phone }}</div>
+                        <div class="col-12"><strong>Symptoms/Notes:</strong> {{ rescue.description }}</div>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('shelter_rescue_detail', rescue_id=rescue.id) }}">
+                    <h6 class="fw-bold text-dark mb-3"><i class="fas fa-truck-medical text-danger me-2"></i> Update Rescue Status & Dispatch Log</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Current Mission Status *</label>
+                            <select name="status" class="form-select" required>
+                                <option value="reported" {% if rescue.status == 'reported' %}selected{% endif %}>1. Reported</option>
+                                <option value="under_review" {% if rescue.status == 'under_review' %}selected{% endif %}>2. Under Review & Triage</option>
+                                <option value="dispatched" {% if rescue.status == 'dispatched' %}selected{% endif %}>3. NGO Vehicle Dispatched</option>
+                                <option value="rescued" {% if rescue.status == 'rescued' %}selected{% endif %}>4. Rescued & Receiving Medical Care</option>
+                                <option value="sheltered" {% if rescue.status == 'sheltered' %}selected{% endif %}>5. Safe in Shelter / Foster Care</option>
+                                <option value="closed" {% if rescue.status == 'closed' %}selected{% endif %}>6. Case Closed / Resolved</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Status Badge Label *</label>
+                            <input type="text" name="status_badge" class="form-control" required value="Medical Team Dispatched" placeholder="e.g. In Surgery, Stable in Ward">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold small">Treatment Note / Progress Report *</label>
+                            <textarea name="note" class="form-control" rows="3" required placeholder="Describe action taken, veterinarian diagnosis, medications given, or recovery progress..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100 rounded-pill fw-bold py-2 shadow-sm">
+                        <i class="fas fa-save me-1"></i> Post Log Update & Notify Reporter
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

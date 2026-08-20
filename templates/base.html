@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PawConnect - Pet Adoption &amp; Rescue Portal{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Top Navbar Matching Mockup -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3 header-nav">
+        <div class="container">
+            <a class="navbar-brand py-0 d-flex align-items-center me-4" href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='img/pawconnect-logo.svg') }}" alt="PawConnect" height="42" class="navbar-logo-img">
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center gap-1 gap-lg-2">
+                    <li class="nav-item">
+                        <a class="nav-link nav-pill-btn {% if request.path == url_for('index') %}active{% endif %}" href="{{ url_for('index') }}">
+                            <i class="fas fa-home me-1"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-plain-btn {% if '/pets' in request.path %}active{% endif %}" href="{{ url_for('browse_pets') }}">
+                            <i class="fas fa-paw text-primary me-1"></i> Browse Pets
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-plain-btn {% if '/rescue' in request.path %}active{% endif %}" href="{{ url_for('report_rescue') }}">
+                            <i class="fas fa-ambulance text-danger me-1"></i> Report Rescue
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-plain-btn {% if '/pawbuddy' in request.path %}active{% endif %}" href="{{ url_for('pawbuddy_studio') }}">
+                            <i class="fas fa-robot text-info me-1"></i> PawBuddy AI
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-plain-btn dropdown-toggle" href="#" id="moreDropdown" role="button" data-bs-toggle="dropdown">
+                            More
+                        </a>
+                        <ul class="dropdown-menu shadow-sm border-0 rounded-3 mt-2">
+                            <li><a class="dropdown-item py-2" href="{{ url_for('shelters_map') }}"><i class="fas fa-hospital me-2 text-success"></i> Nearby Shelters Map</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ url_for('lost_found_list') }}"><i class="fas fa-search-location me-2 text-warning"></i> Lost &amp; Found Pets</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ url_for('donate_page') }}"><i class="fas fa-hand-holding-heart me-2 text-danger"></i> Online Donations</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2" href="{{ url_for('about_page') }}"><i class="fas fa-info-circle me-2 text-primary"></i> About PawConnect</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                    <a href="{{ url_for('report_rescue') }}" class="btn btn-emergency-sos rounded-pill px-3 py-2 fw-semibold">
+                        <i class="fas fa-phone-alt me-1"></i> Emergency SOS
+                    </a>
+                    {% if session.get('user_id') %}
+                        <div class="dropdown">
+                            <button class="btn btn-signin rounded-pill px-3 py-2 dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle"></i> {{ session.get('user_name') }}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-3">
+                                <li><a class="dropdown-item py-2" href="{{ url_for('user_profile') }}"><i class="fas fa-user me-2 text-primary"></i> My Profile &amp; Requests</a></li>
+                                {% if session.get('user_role') in ['shelter', 'admin'] %}
+                                    <li><a class="dropdown-item py-2 text-success fw-bold" href="{{ url_for('shelter_dashboard') }}"><i class="fas fa-chart-line me-2"></i> Shelter Command Center</a></li>
+                                    <li><a class="dropdown-item py-2" href="{{ url_for('add_pet') }}"><i class="fas fa-plus-circle me-2 text-warning"></i> List a New Pet</a></li>
+                                {% endif %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item py-2 text-danger" href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt me-2"></i> Sign Out</a></li>
+                            </ul>
+                        </div>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-signin rounded-pill px-3 py-2 fw-semibold">Sign In</a>
+                        <a href="{{ url_for('register') }}" class="btn btn-signup rounded-pill px-4 py-2 fw-bold">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages Container -->
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show shadow-sm border-0 rounded-3" role="alert">
+                        <i class="fas {% if category == 'success' %}fa-check-circle{% elif category == 'danger' or category == 'error' %}fa-exclamation-triangle{% else %}fa-info-circle{% endif %} me-2"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1">{% block content %}{% endblock %}</main>
+
+    <!-- Floating PawBuddy AI Assistant Widget Button -->
+    <div class="pawbuddy-bubble-btn" id="pawbuddy-bubble" title="Chat with PawBuddy AI Assistant">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <!-- Floating PawBuddy AI Chat Window -->
+    <div class="pawbuddy-chat-window" id="pawbuddy-chat">
+        <div class="chat-header">
+            <div class="d-flex align-items-center gap-2">
+                <div class="bg-white rounded-circle text-primary p-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                    <i class="fas fa-paw"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 fw-bold">PawBuddy AI Assistant</h6>
+                    <small class="text-white-50" style="font-size: 0.72rem;">Adoption &amp; Rescue Intelligence</small>
+                </div>
+            </div>
+            <button type="button" class="btn btn-sm text-white" id="pawbuddy-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-body" id="pawbuddy-body">
+            <div class="chat-msg bot">
+                👋 Hello! I am <strong>PawBuddy</strong>, your smart adoption and rescue assistant. Ask me anything about finding a pet, emergency first-aid triage, or how to adopt!
+            </div>
+        </div>
+        <div class="chat-footer">
+            <div class="quick-prompts">
+                <button class="quick-prompt-btn" data-prompt="Find a playful dog for an apartment">🐶 Apartment Dog</button>
+                <button class="quick-prompt-btn" data-prompt="What to do for a bleeding injured dog?">🩸 Bleeding First Aid</button>
+                <button class="quick-prompt-btn" data-prompt="How does adoption work on PawConnect?">📋 Adoption Steps</button>
+                <button class="quick-prompt-btn" data-prompt="Show me nearby verified shelters">🏥 Nearby Shelters</button>
+            </div>
+            <div class="input-group">
+                <input type="text" id="pawbuddy-input" class="form-control form-control-sm rounded-start-pill border-end-0" placeholder="Ask PawBuddy anything...">
+                <button class="btn btn-primary btn-sm rounded-end-pill px-3" type="button" id="pawbuddy-send"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="mb-3">
+                        <img src="{{ url_for('static', filename='img/pawconnect-logo-white.svg') }}" alt="PawConnect Logo" height="42">
+                    </div>
+                    <p class="small text-secondary mb-3">
+                        Connecting animals in need with people who care. A smart platform for Pet Adoption, Emergency Animal Rescue, NGO Coordination &amp; AI Assistance.
+                    </p>
+                    <div class="p-3 rounded-3 bg-dark border border-secondary border-opacity-25 small">
+                        <strong class="text-light d-block mb-1"><i class="fas fa-shield-heart text-primary me-1"></i> Verified Animal Welfare Network</strong>
+                        <span class="text-secondary">Dedicated to zero stray suffering, compassionate adoption, and rapid emergency dispatch.</span>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-white fw-bold mb-3">Core Modules</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="{{ url_for('browse_pets') }}">Browse Pets</a></li>
+                        <li><a href="{{ url_for('report_rescue') }}">Report Rescue</a></li>
+                        <li><a href="{{ url_for('pawbuddy_studio') }}">PawBuddy AI</a></li>
+                        <li><a href="{{ url_for('shelters_map') }}">Shelters Map</a></li>
+                        <li><a href="{{ url_for('lost_found_list') }}">Lost &amp; Found</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="text-white fw-bold mb-3">Emergency Support</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="{{ url_for('report_rescue') }}" class="text-danger fw-bold"><i class="fas fa-ambulance me-1"></i> 24/7 Rescue SOS</a></li>
+                        <li><a href="{{ url_for('donate_page') }}"><i class="fas fa-heart text-danger me-1"></i> Medical Donation</a></li>
+                        <li><a href="{{ url_for('pawbuddy_studio') }}#triage"><i class="fas fa-first-aid text-warning me-1"></i> First-Aid Guide</a></li>
+                        <li><a href="{{ url_for('about_page') }}"><i class="fas fa-info-circle text-info me-1"></i> Platform Mission &amp; Vision</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="text-white fw-bold mb-3">Our Mission</h6>
+                    <div class="p-3 rounded-3 bg-primary bg-opacity-10 border border-primary border-opacity-25 text-white">
+                        <p class="fst-italic mb-1">"Every Paw Deserves a Safe Home." ❤️</p>
+                        <small class="text-white-50">Promoting responsible adoption, swift rescue dispatch, and lifelong compassionate care.</small>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-secondary">
+                <div>&copy; 2026 PawConnect. All rights reserved. Connecting animals with loving homes.</div>
+                <div>24/7 Pet Adoption &amp; Emergency Rescue Network</div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/pawbuddy.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
