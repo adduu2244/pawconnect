@@ -1,66 +1,41 @@
 {% extends "base.html" %}
+
 {% block content %}
-<div class="container py-5">
+<div class="container py-4">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card card-custom p-4 p-md-5 border-top border-4 border-danger">
-                <div class="text-center mb-4">
-                    <div class="fs-1 text-danger mb-2"><i class="fas fa-hand-holding-heart"></i></div>
-                    <h2 class="fw-bold">Support Injured Animals & Rescue Operations</h2>
-                    <p class="text-muted small">Every rupee directly funds life-saving emergency surgeries, vaccines, shelter food, and ambulance fuel</p>
-                </div>
+            <div class="card card-custom p-4 p-md-5 border-top border-4 border-coral shadow-lg text-center">
+                <div class="fs-1 gradient-text-coral mb-2"><i class="fas fa-hand-holding-heart"></i></div>
+                <span class="badge bg-coral-light text-coral-primary fw-bold px-3 py-1 rounded-pill mb-2">Support Animal Rescue</span>
+                <h2 class="fw-bold display-6 mb-2">Online Donations &amp; Medical Sponsorship</h2>
+                <p class="text-muted small mb-4">Every contribution directly funds emergency trauma surgeries, vaccinations, and nutrition for sheltered animals.</p>
 
-                <form method="POST" action="{{ url_for('donate_process') }}">
-                    <h6 class="fw-bold text-dark mb-3"><i class="fas fa-rupee-sign text-success me-2"></i> Select Donation Amount (INR)</h6>
-                    <div class="row g-2 mb-4">
-                        <div class="col-3">
-                            <input type="radio" class="btn-check" name="amount_option" id="amt500" value="500" checked onchange="document.getElementById('custom-amt').value=500">
-                            <label class="btn btn-outline-primary w-100 rounded-3 py-2 fw-bold" for="amt500">₹500</label>
-                        </div>
-                        <div class="col-3">
-                            <input type="radio" class="btn-check" name="amount_option" id="amt1000" value="1000" onchange="document.getElementById('custom-amt').value=1000">
-                            <label class="btn btn-outline-primary w-100 rounded-3 py-2 fw-bold" for="amt1000">₹1,000</label>
-                        </div>
-                        <div class="col-3">
-                            <input type="radio" class="btn-check" name="amount_option" id="amt2500" value="2500" onchange="document.getElementById('custom-amt').value=2500">
-                            <label class="btn btn-outline-primary w-100 rounded-3 py-2 fw-bold" for="amt2500">₹2,500</label>
-                        </div>
-                        <div class="col-3">
-                            <input type="radio" class="btn-check" name="amount_option" id="amt5000" value="5000" onchange="document.getElementById('custom-amt').value=5000">
-                            <label class="btn btn-outline-primary w-100 rounded-3 py-2 fw-bold" for="amt5000">₹5,000</label>
-                        </div>
-                        <div class="col-12 mt-2">
-                            <div class="input-group">
-                                <span class="input-group-text fw-bold">₹ Custom Amount</span>
-                                <input type="number" name="amount" id="custom-amt" class="form-control" value="500" min="50" required>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h6 class="fw-bold text-dark mb-3"><i class="fas fa-hand-holding-medical text-primary me-2"></i> Purpose & Allocation</h6>
-                    <div class="mb-4">
-                        <select name="purpose" class="form-select">
-                            <option value="Emergency Rescue & Surgeries">Emergency Rescue & Surgeries (Critical trauma cases)</option>
-                            <option value="Nutritious Food & Shelter Upkeep">Nutritious Food & Shelter Upkeep</option>
-                            <option value="Anti-Rabies & Core Vaccinations">Anti-Rabies & Core Vaccinations Drive</option>
-                            <option value="Neonatal Foster Care">Neonatal Foster Care (Motherless puppies/kittens)</option>
-                        </select>
-                    </div>
-
-                    <h6 class="fw-bold text-dark mb-3"><i class="fas fa-user me-2"></i> Donor Information</h6>
+                <form method="POST" action="{{ url_for('donate_page') }}" class="adoption-confetti-form text-start">
                     <div class="row g-3 mb-4">
                         <div class="col-md-6">
-                            <label class="form-label small fw-bold">Full Name *</label>
-                            <input type="text" name="donor_name" class="form-control" required value="{{ session.get('user_name', '') }}" placeholder="e.g. Ananya Patel">
+                            <label class="form-label small fw-bold text-muted">Donor Name *</label>
+                            <input type="text" name="donor_name" class="form-control rounded-3" required value="{{ session.get('user_name', '') }}" placeholder="Full Name">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small fw-bold">Email Address *</label>
-                            <input type="email" name="donor_email" class="form-control" required value="{{ session.get('user_email', '') }}" placeholder="ananya@example.com">
+                            <label class="form-label small fw-bold text-muted">Email Address *</label>
+                            <input type="email" name="donor_email" class="form-control rounded-3" required value="{{ session.get('user_email', '') }}" placeholder="email@domain.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">Donation Amount (INR) *</label>
+                            <input type="number" name="amount" class="form-control rounded-3" min="100" step="50" value="500" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">Target Cause *</label>
+                            <select name="cause" class="form-select rounded-3">
+                                <option value="Emergency Medical &amp; Surgeries">Emergency Medical &amp; Surgeries</option>
+                                <option value="Puppy &amp; Kitten Milk &amp; Nutrition">Puppy &amp; Kitten Milk &amp; Nutrition</option>
+                                <option value="Shelter Infrastructure &amp; Beds">Shelter Infrastructure &amp; Beds</option>
+                            </select>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-danger btn-lg w-100 rounded-pill fw-bold shadow">
-                        <i class="fas fa-heart me-2"></i> Complete Donation (Simulator)
+                    <button type="submit" class="btn btn-coral btn-lg w-100 rounded-pill fw-bold shadow-lg py-3">
+                        <i class="fas fa-heart me-2"></i> Complete Donation &amp; Support Paws
                     </button>
                 </form>
             </div>

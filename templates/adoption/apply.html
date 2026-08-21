@@ -1,85 +1,94 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
+
 {% block content %}
-<div class="container py-4">
+<div class="container py-4 py-lg-5">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card card-custom p-4 p-md-5">
-                <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
-                    <img src="{{ pet.image_url }}" alt="{{ pet.name }}" class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover;">
-                    <div>
-                        <span class="badge bg-success-subtle text-success fw-bold">Adoption Application</span>
-                        <h4 class="fw-bold mb-0 text-dark">Adopt {{ pet.name }}</h4>
-                        <small class="text-muted">{{ pet.breed }} • {{ pet.age_display }} • {{ pet.shelter.name if pet.shelter else 'Rescue Shelter' }}</small>
-                    </div>
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="bg-teal text-white p-4 text-center">
+                    <h3 class="fw-bold mb-1"><i class="fas fa-heart me-2"></i> Adoption Application</h3>
+                    <p class="text-white-75 mb-0">Apply to give <strong>{{ pet.name }}</strong> a loving forever home</p>
                 </div>
 
-                <form method="POST" action="{{ url_for('apply_adoption', pet_id=pet.id) }}">
-                    <h6 class="fw-bold text-primary mb-3"><i class="fas fa-user me-2"></i> Applicant Details</h6>
-                    <div class="row g-3 mb-4">
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">Full Name *</label>
-                            <input type="text" name="full_name" class="form-control" required value="{{ session.get('user_name', '') }}">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">Email Address *</label>
-                            <input type="email" name="email" class="form-control" required value="{{ session.get('user_email', '') }}">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">Phone Number *</label>
-                            <input type="tel" name="phone" class="form-control" required placeholder="+91 98765 43210">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">City / Locality *</label>
-                            <input type="text" name="city" class="form-control" required value="Mumbai">
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label fw-bold small">Full Residential Address *</label>
-                            <input type="text" name="address" class="form-control" required placeholder="Street address, building, apartment number">
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <!-- Pet Summary Banner -->
+                    <div class="d-flex align-items-center gap-3 p-3 bg-warm-cream rounded-4 mb-4 border">
+                        <img src="{{ pet.image_url }}" alt="{{ pet.name }}" class="rounded-circle object-fit-cover" style="width: 65px; height: 65px;">
+                        <div>
+                            <h5 class="fw-bold mb-0">{{ pet.name }}</h5>
+                            <span class="text-muted small">{{ pet.breed }} • {{ pet.gender }} • {{ pet.age_display }}</span>
                         </div>
                     </div>
 
-                    <h6 class="fw-bold text-primary mb-3"><i class="fas fa-home me-2"></i> Living Environment & Experience</h6>
-                    <div class="row g-3 mb-4">
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">Housing Type *</label>
-                            <select name="housing_type" class="form-select" required>
-                                <option value="Apartment">Apartment / Flat</option>
-                                <option value="Independent House">Independent House</option>
-                                <option value="Villa with Garden">Villa with Garden</option>
-                            </select>
+                    <form action="{{ url_for('apply_adoption', pet_id=pet.id) }}" method="POST">
+                        <h5 class="fw-bold text-dark mb-3">1. Personal &amp; Contact Details</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small">Full Name *</label>
+                                <input type="text" name="full_name" class="form-control rounded-3" value="{{ session.get('user_name', '') }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small">Email Address *</label>
+                                <input type="email" name="email" class="form-control rounded-3" value="{{ session.get('user_email', '') }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small">Phone Number *</label>
+                                <input type="tel" name="phone" class="form-control rounded-3" placeholder="+91 98200 00000" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small">City *</label>
+                                <input type="text" name="city" class="form-control rounded-3" value="Mumbai" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold small">Residential Address *</label>
+                                <input type="text" name="address" class="form-control rounded-3" placeholder="Apartment / House number, Street, Landmark" required>
+                            </div>
                         </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">Fenced Yard / Balcony Secured? *</label>
-                            <select name="has_yard" class="form-select" required>
-                                <option value="1">Yes, secure area / balcony grill installed</option>
-                                <option value="0">No</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">Other Pets at Home</label>
-                            <input type="text" name="other_pets" class="form-control" placeholder="e.g. None, or 1 neutered Indie dog">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label fw-bold small">Pet Experience (Years)</label>
-                            <input type="number" name="pet_experience_years" class="form-control" value="2" min="0">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label fw-bold small">Daily Hours Pet is Alone</label>
-                            <input type="number" name="daily_hours_alone" class="form-control" value="3" min="0" max="24">
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label fw-bold small">Why do you wish to adopt {{ pet.name }}? *</label>
-                            <textarea name="reason" class="form-control" rows="3" required placeholder="Tell the shelter about your family, daily routine, and why you are excited to welcome this pet..."></textarea>
-                        </div>
-                    </div>
 
-                    <div class="d-flex justify-content-end gap-2">
-                        <a href="{{ url_for('pet_detail', pet_id=pet.id) }}" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
-                        <button type="submit" class="btn btn-success rounded-pill px-4 fw-bold shadow">
-                            <i class="fas fa-paper-plane me-1"></i> Submit Application
-                        </button>
-                    </div>
-                </form>
+                        <h5 class="fw-bold text-dark mb-3">2. Home &amp; Living Environment</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small">Housing Type</label>
+                                <select name="housing_type" class="form-select rounded-3">
+                                    <option value="Apartment">Apartment</option>
+                                    <option value="Independent House">Independent House</option>
+                                    <option value="Villa / Farmhouse">Villa / Farmhouse</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small">Do you have a secure yard or balcony?</label>
+                                <select name="has_yard" class="form-select rounded-3">
+                                    <option value="1">Yes, secure yard / balcony</option>
+                                    <option value="0">No, indoor only</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small">Prior Pet Experience (Years)</label>
+                                <input type="number" name="pet_experience_years" class="form-control rounded-3" value="1" min="0" max="40">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small">Hours pet might spend alone daily</label>
+                                <input type="number" name="daily_hours_alone" class="form-control rounded-3" value="3" min="0" max="24">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold small">Current pets in home (if any)</label>
+                                <input type="text" name="other_pets" class="form-control rounded-3" placeholder="e.g. 1 senior cat, None">
+                            </div>
+                        </div>
+
+                        <h5 class="fw-bold text-dark mb-3">3. Motivation</h5>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold small">Why do you want to adopt {{ pet.name }}? *</label>
+                            <textarea name="reason" class="form-control rounded-3" rows="3" placeholder="Tell us about your lifestyle and why {{ pet.name }} is a good fit for your home..." required></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-teal btn-lg rounded-pill py-3 fw-bold shadow-sm">
+                                Submit Adoption Application <i class="fas fa-paper-plane ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>

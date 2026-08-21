@@ -1,98 +1,82 @@
 {% extends "base.html" %}
+
 {% block content %}
 <div class="container py-4">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card card-custom p-4 p-md-5">
-                <div class="text-center mb-4">
-                    <span class="badge bg-warning-subtle text-warning fw-bold px-3 py-1 rounded-pill">Shelter Portal</span>
-                    <h3 class="fw-bold mt-2">List a Pet for Adoption</h3>
-                    <p class="text-muted small">Provide comprehensive pet information for adoption</p>
+            <div class="card card-custom p-4 p-md-5 border-top border-4 border-coral shadow-lg">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <div>
+                        <span class="badge bg-coral-light text-coral-primary fw-bold px-3 py-1 rounded-pill">Shelter Listing</span>
+                        <h2 class="fw-bold mt-1 mb-0 display-6">List a Pet for Adoption</h2>
+                        <p class="text-muted small mb-0">Add full companion profile with photos and verified medical background</p>
+                    </div>
+                    <div class="fs-1 gradient-text-coral"><i class="fas fa-plus-circle"></i></div>
                 </div>
+
                 <form method="POST" action="{{ url_for('add_pet') }}" enctype="multipart/form-data">
-                    <div class="row g-3">
+                    <div class="row g-3 mb-3">
                         <div class="col-md-6">
-                            <label class="form-label fw-bold small">Pet Name *</label>
-                            <input type="text" name="name" class="form-control" required placeholder="e.g. Max, Luna">
+                            <label class="form-label small fw-bold text-muted">Pet Name *</label>
+                            <input type="text" name="name" class="form-control rounded-3" required placeholder="e.g. Simba, Bella, Bruno">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label fw-bold small">Species *</label>
-                            <select name="species" class="form-select" required>
-                                <option value="Dog">Dog</option>
-                                <option value="Cat">Cat</option>
-                                <option value="Bird">Bird</option>
-                                <option value="Rabbit">Rabbit</option>
-                                <option value="Other">Other</option>
+                            <label class="form-label small fw-bold text-muted">Species *</label>
+                            <select name="species" class="form-select rounded-3" required>
+                                <option value="Dog">🐶 Dog</option>
+                                <option value="Cat">🐱 Cat</option>
+                                <option value="Rabbit">🐰 Rabbit</option>
+                                <option value="Bird">🦜 Bird</option>
+                                <option value="Other">🐾 Other</option>
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label fw-bold small">Breed *</label>
-                            <input type="text" name="breed" class="form-control" required placeholder="e.g. Indie / Mixed, Beagle">
+                            <label class="form-label small fw-bold text-muted">Breed *</label>
+                            <input type="text" name="breed" class="form-control rounded-3" required placeholder="e.g. Golden Retriever, Indie, Persian">
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label fw-bold small">Age (Years)</label>
-                            <input type="number" name="age_years" class="form-control" value="1" min="0">
+                            <label class="form-label small fw-bold text-muted">Age (Years) *</label>
+                            <input type="number" name="age" class="form-control rounded-3" step="0.5" min="0.1" max="20" value="1.5" required>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label fw-bold small">Age (Months)</label>
-                            <input type="number" name="age_months" class="form-control" value="0" min="0" max="11">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label fw-bold small">Gender *</label>
-                            <select name="gender" class="form-select" required>
+                            <label class="form-label small fw-bold text-muted">Gender *</label>
+                            <select name="gender" class="form-select rounded-3" required>
                                 <option value="Male">Male</option>
                                 <option value="Female">Female</option>
                             </select>
                         </div>
-                        <div class="col-md-4">
-                            <label class="form-label fw-bold small">Size</label>
-                            <select name="size" class="form-select">
-                                <option value="Small">Small (Under 10kg)</option>
-                                <option value="Medium" selected>Medium (10 - 25kg)</option>
-                                <option value="Large">Large (25kg+)</option>
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label fw-bold small">Energy Level</label>
-                            <select name="energy_level" class="form-select">
-                                <option value="Low">Low</option>
-                                <option value="Moderate" selected>Moderate</option>
-                                <option value="High">High</option>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">Size Category *</label>
+                            <select name="size" class="form-select rounded-3" required>
+                                <option value="Small">Small (Under 10 kg)</option>
+                                <option value="Medium" selected>Medium (10 - 25 kg)</option>
+                                <option value="Large">Large (25+ kg)</option>
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label fw-bold small">Vaccination Status</label>
-                            <select name="vaccination_status" class="form-select">
+                            <label class="form-label small fw-bold text-muted">Vaccination Status *</label>
+                            <select name="vaccination_status" class="form-select rounded-3" required>
                                 <option value="Fully Vaccinated" selected>Fully Vaccinated</option>
                                 <option value="Partially Vaccinated">Partially Vaccinated</option>
-                                <option value="Not Vaccinated">Not Vaccinated</option>
+                                <option value="Due for Booster">Due for Booster</option>
                             </select>
                         </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">Color</label>
-                            <input type="text" name="color" class="form-control" placeholder="e.g. Golden, Tricolor">
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">Pet Photo</label>
+                            <input type="file" name="pet_image_file" class="form-control rounded-3 mb-2">
+                            <input type="url" name="image_url" class="form-control rounded-3" placeholder="Or direct image URL">
                         </div>
                         <div class="col-12">
-                            <label class="form-label fw-bold small">Pet Description *</label>
-                            <textarea name="description" class="form-control" rows="3" required placeholder="Describe story, personality, habits..."></textarea>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">Medical Notes</label>
-                            <input type="text" name="medical_history" class="form-control" placeholder="e.g. Dewormed, vaccinated">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">Special Needs</label>
-                            <input type="text" name="special_needs" class="form-control" value="None">
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label fw-bold small">Pet Photo (File Upload or Image URL) *</label>
-                            <input type="file" name="pet_image_file" class="form-control mb-2">
-                            <input type="url" name="image_url" class="form-control" placeholder="Or paste photo URL">
+                            <label class="form-label small fw-bold text-muted">Bio, Story &amp; Temperament *</label>
+                            <textarea name="description" class="form-control rounded-4" rows="4" required placeholder="Describe the pet's energy level, friendliness with kids, training history..."></textarea>
                         </div>
                     </div>
-                    <div class="mt-4 d-flex justify-content-end gap-2">
-                        <a href="{{ url_for('shelter_dashboard') }}" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
-                        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold">Publish Listing</button>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('shelter_dashboard') }}" class="btn btn-outline-custom rounded-pill px-4">Cancel</a>
+                        <button type="submit" class="btn btn-coral btn-lg rounded-pill px-5 fw-bold shadow-lg">
+                            <i class="fas fa-check me-1"></i> Publish Pet Listing
+                        </button>
                     </div>
                 </form>
             </div>

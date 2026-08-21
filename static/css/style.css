@@ -1,605 +1,580 @@
-/* ==========================================================================
-   PawConnect - Modern Animal Welfare & Rescue Theme
-   Exact Match to UI Mockup
-   ========================================================================== */
-
-:root {
-    --primary: #1867e6;
-    --primary-dark: #1251bc;
-    --primary-light: #e0edff;
-    --secondary: #059669;
-    --secondary-light: #dcfce7;
-    --accent: #f59e0b;
-    --accent-light: #fef3c7;
-    --danger: #ea2e3b;
-    --danger-light: #fee2e2;
-    --dark: #0f172a;
-    --light: #f8fafc;
-    --card-bg: #ffffff;
-    --border-color: #e2e8f0;
-    --text-muted: #64748b;
-    --radius-lg: 1.25rem;
-    --radius-md: 0.85rem;
-    --radius-sm: 0.5rem;
-    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.06);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08);
-    --shadow-lg: 0 12px 25px -4px rgb(0 0 0 / 0.1);
-    --shadow-hover: 0 20px 30px -6px rgb(0 0 0 / 0.12);
+﻿:root {
+    --color-teal: #1E5D57;
+    --color-teal-dark: #14423E;
+    --color-teal-light: #E8F3F1;
+    --color-coral: #F28E79;
+    --color-coral-dark: #D96E58;
+    --color-coral-light: #FDEEEB;
+    --bg-warm-cream: #FAF7F2;
+    --bg-card: #FFFFFF;
+    --text-main: #2D3748;
+    --text-muted: #718096;
+    --font-heading: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --radius-pill: 9999px;
+    --radius-card: 20px;
+    --shadow-subtle: 0 4px 20px rgba(30, 93, 87, 0.06);
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 16px 40px rgba(30, 93, 87, 0.12);
 }
 
 body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: #1e293b;
-    background-color: #f4f7fb;
+    font-family: var(--font-body);
+    background-color: var(--bg-warm-cream);
+    color: var(--text-main);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* ==========================================================================
-   Top Navbar
-   ========================================================================== */
-.header-nav {
-    background: #ffffff;
-    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+/* Custom Text & Color Utilities */
+.text-teal { color: var(--color-teal) !important; }
+.text-coral { color: var(--color-coral) !important; }
+.bg-teal { background-color: var(--color-teal) !important; }
+.bg-coral { background-color: var(--color-coral) !important; }
+.bg-teal-subtle { background-color: var(--color-teal-light) !important; }
+.bg-coral-subtle { background-color: var(--color-coral-light) !important; }
+.bg-warm-cream { background-color: #F6F1E9 !important; }
+
+/* Image Display Utilities — Full Photo Display Without Cropping */
+.object-fit-contain,
+.object-fit-cover {
+    object-fit: contain !important;
 }
-.navbar-brand {
-    padding: 0;
+
+/* Navigation Bar */
+.header-glass-nav {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(30, 93, 87, 0.08);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+}
+
+.brand-logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--color-teal);
+    color: #FFF;
+    border-radius: 14px;
     display: flex;
     align-items: center;
-    transition: transform 0.2s ease;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 12px rgba(30, 93, 87, 0.25);
 }
-.navbar-brand:hover {
-    transform: translateY(-1px);
+
+.brand-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: var(--color-teal);
+    letter-spacing: -0.5px;
+    line-height: 1;
 }
-.navbar-logo-img {
-    height: 44px;
-    width: auto;
+
+.brand-title-accent {
+    color: var(--color-coral);
+}
+
+.brand-tagline-mini {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.nav-link-custom {
+    font-weight: 600;
+    color: #4A5568 !important;
+    padding: 8px 16px !important;
+    border-radius: var(--radius-pill);
+    transition: all 0.2s ease;
+}
+
+.nav-link-custom:hover, .nav-link-custom.active {
+    color: var(--color-teal) !important;
+    background: var(--color-teal-light);
+}
+
+.nav-link-report {
+    background: rgba(239, 68, 68, 0.08);
+    color: #DC2626 !important;
+}
+.nav-link-report:hover {
+    background: #DC2626 !important;
+    color: #FFF !important;
+}
+
+/* Custom Buttons */
+.btn-teal {
+    background-color: var(--color-teal);
+    color: #FFF !important;
+    border: none;
+    transition: all 0.25s ease;
+}
+.btn-teal:hover {
+    background-color: var(--color-teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(30, 93, 87, 0.25);
+}
+
+.btn-teal-lg {
+    background-color: var(--color-teal);
+    color: #FFF !important;
+    border: none;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 20px rgba(30, 93, 87, 0.2);
+    transition: all 0.25s ease;
+}
+.btn-teal-lg:hover {
+    background-color: var(--color-teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(30, 93, 87, 0.3);
+}
+
+.btn-outline-teal {
+    border: 2px solid var(--color-teal);
+    color: var(--color-teal) !important;
+    background: transparent;
+    transition: all 0.25s ease;
+}
+.btn-outline-teal:hover {
+    background-color: var(--color-teal);
+    color: #FFF !important;
+}
+
+.btn-outline-coral-lg {
+    border: 2px solid var(--color-coral);
+    color: var(--color-coral-dark) !important;
+    background: #FFF;
+    font-size: 1.1rem;
+    transition: all 0.25s ease;
+}
+.btn-outline-coral-lg:hover {
+    background-color: var(--color-coral);
+    color: #FFF !important;
+    transform: translateY(-2px);
+}
+
+.btn-coral {
+    background-color: var(--color-coral);
+    color: #FFF !important;
+    border: none;
+    transition: all 0.25s ease;
+}
+.btn-coral:hover {
+    background-color: var(--color-coral-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(242, 142, 121, 0.3);
+}
+
+.btn-outline-coral {
+    border: 2px solid var(--color-coral);
+    color: var(--color-coral) !important;
+    background: transparent;
+    transition: all 0.25s ease;
+}
+.btn-outline-coral:hover {
+    background-color: var(--color-coral);
+    color: #FFF !important;
+}
+
+.btn-user-profile {
+    background: #FFF;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: var(--radius-pill);
+    padding: 6px 16px;
+    transition: all 0.2s ease;
+}
+.btn-user-profile:hover {
+    border-color: var(--color-teal);
+    box-shadow: var(--shadow-subtle);
+}
+
+.user-avatar-mini {
+    width: 26px;
+    height: 26px;
+    background: var(--color-teal-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+.user-avatar-circle {
+    width: 80px;
+    height: 80px;
+    background: var(--color-teal-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hero Section Grid Images — Full Photo Display */
+.hero-grid-img {
+    height: 170px;
+    width: 100%;
     object-fit: contain;
-}
-
-/* Nav Item Buttons */
-.nav-pill-btn {
-    background-color: #e0edff !important;
-    color: #1867e6 !important;
-    font-weight: 700 !important;
-    font-size: 0.92rem;
-    border-radius: 50rem;
-    padding: 0.42rem 1.15rem !important;
-    transition: all 0.2s ease;
-}
-.nav-pill-btn:hover {
-    background-color: #cfe2ff !important;
-}
-
-.nav-plain-btn {
-    color: #334155 !important;
-    font-weight: 600 !important;
-    font-size: 0.92rem;
-    border-radius: 50rem;
-    padding: 0.42rem 0.95rem !important;
-    transition: all 0.2s ease;
-}
-.nav-plain-btn:hover, .nav-plain-btn.active {
-    color: #1867e6 !important;
-    background-color: #f1f5f9;
-}
-
-/* Right Nav Buttons */
-.btn-emergency-sos {
-    background-color: #ffffff;
-    border: 1.5px solid #ea2e3b;
-    color: #ea2e3b;
-    font-size: 0.92rem;
-    transition: all 0.2s ease;
-}
-.btn-emergency-sos:hover {
-    background-color: #ea2e3b;
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(234, 46, 59, 0.25);
-}
-
-.btn-signin {
-    background-color: #ffffff;
-    border: 1.5px solid #1867e6;
-    color: #1867e6;
-    font-size: 0.92rem;
-    transition: all 0.2s ease;
-}
-.btn-signin:hover {
-    background-color: #1867e6;
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(24, 103, 230, 0.25);
-}
-
-.btn-signup {
-    background-color: #1867e6;
-    border: 1.5px solid #1867e6;
-    color: #ffffff;
-    font-size: 0.92rem;
-    box-shadow: 0 4px 12px rgba(24, 103, 230, 0.28);
-    transition: all 0.2s ease;
-}
-.btn-signup:hover {
-    background-color: #1251bc;
-    border-color: #1251bc;
-    color: #ffffff;
-    transform: translateY(-1px);
-}
-
-
-/* ==========================================================================
-   Curved Hero Section
-   ========================================================================== */
-.hero-container-wrapper {
-    max-width: 1360px;
-    margin: 0 auto;
-    width: 100%;
-}
-.hero-curved-section {
-    background: linear-gradient(115deg, #1254ec 0%, #1866ed 40%, #039dc6 78%, #00bca8 100%);
-    border-radius: 36px;
-    position: relative;
-    overflow: hidden;
-    padding: 3.2rem 1.5rem 4.6rem;
-    box-shadow: 0 15px 35px -10px rgba(18, 84, 236, 0.35);
-}
-
-.hero-headline {
-    font-size: 3.3rem;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-}
-@media (max-width: 991px) {
-    .hero-headline { font-size: 2.5rem; }
-}
-@media (max-width: 575px) {
-    .hero-headline { font-size: 2rem; }
-}
-
-.hero-heart-accent {
-    color: #fb7185;
-    font-size: 1.7rem;
-    margin-left: 0.4rem;
-    vertical-align: middle;
-    position: relative;
-    top: -4px;
-}
-.hero-heart-accent .mini-paw {
-    font-size: 0.85rem;
-    margin-left: 0.25rem;
-    color: #f43f5e;
-}
-
-.hero-subtext {
-    font-size: 1.05rem;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.9);
-    max-width: 530px;
-    font-weight: 400;
-}
-
-/* Hero Action Buttons */
-.btn-hero-adopt {
-    background-color: #ffffff;
-    color: #1867e6;
-    font-weight: 700;
-    font-size: 1.05rem;
-    padding: 0.72rem 1.6rem;
-    border-radius: 50rem;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-    border: none;
-    transition: all 0.2s ease;
-}
-.btn-hero-adopt:hover {
-    background-color: #f8fafc;
-    color: #1251bc;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
-}
-
-.btn-hero-rescue {
-    background-color: #ea2e3b;
-    color: #ffffff;
-    font-weight: 700;
-    font-size: 1.05rem;
-    padding: 0.72rem 1.6rem;
-    border-radius: 50rem;
-    box-shadow: 0 6px 18px rgba(234, 46, 59, 0.35);
-    border: none;
-    transition: all 0.2s ease;
-}
-.btn-hero-rescue:hover {
-    background-color: #dc2626;
-    color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(234, 46, 59, 0.45);
-}
-
-.btn-hero-ai {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1.5px solid rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(8px);
-    color: #ffffff;
-    font-weight: 700;
-    font-size: 1.05rem;
-    padding: 0.68rem 1.6rem;
-    border-radius: 50rem;
-    transition: all 0.2s ease;
-}
-.btn-hero-ai:hover {
-    background: rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-    transform: translateY(-2px);
-}
-
-/* Hero Image Card */
-.hero-image-card-box {
-    border: 5px solid #ffffff;
-    border-radius: 28px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-    overflow: hidden;
-    max-width: 530px;
-    width: 100%;
+    object-position: center;
+    background-color: #F8FAFC;
+    padding: 6px;
+    display: block;
+    border-radius: 20px;
+    border: 1px solid rgba(0,0,0,0.05);
     transition: transform 0.3s ease;
 }
-.hero-image-card-box:hover {
-    transform: translateY(-3px);
+.hero-grid-img:hover {
+    transform: scale(1.03);
 }
-.hero-card-img {
+
+.badge-pill-coral {
+    background: var(--color-coral-light);
+    color: var(--color-coral-dark);
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    padding: 6px 14px;
+}
+
+.floating-badge-verified {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-pill);
+    padding: 10px 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    border: 1px solid rgba(30, 93, 87, 0.1);
+}
+
+/* How It Works Steps */
+.step-card-circle {
+    background: #FFF;
+    border-radius: 20px;
+    padding: 20px 12px;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: var(--shadow-subtle);
+    height: 100%;
+    position: relative;
+    transition: all 0.25s ease;
+}
+.step-card-circle:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-teal);
+}
+
+.step-number-bubble {
+    width: 28px;
+    height: 28px;
+    background: var(--color-teal);
+    color: #FFF;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-icon-wrap {
+    font-size: 1.8rem;
+}
+
+/* Pet Cards — Full Whole Photo Display Without Cropping */
+.pet-card-exact {
+    background: #FFF;
+    border-radius: 24px;
+    border: 1px solid rgba(0,0,0,0.06);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+.pet-card-exact:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-teal);
+}
+
+.pet-card-image-wrap {
+    position: relative;
+    height: 250px;
     width: 100%;
-    height: 340px;
-    object-fit: cover;
+    overflow: hidden;
+    background-color: #F8FAFC;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    flex-shrink: 0;
+}
+.pet-card-image-wrap img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain !important;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+}
+.pet-card-exact:hover .pet-card-image-wrap img {
+    transform: scale(1.03);
+}
+
+.pet-species-pill {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(4px);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-teal);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    z-index: 2;
+}
+
+.pet-status-pill {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    z-index: 2;
+}
+.status-available { background: rgba(16, 185, 129, 0.95); color: #FFF; }
+.status-pending { background: rgba(245, 158, 11, 0.95); color: #FFF; }
+.status-adopted { background: rgba(107, 114, 128, 0.95); color: #FFF; }
+
+.pet-card-name {
+    font-family: var(--font-heading);
+    color: var(--color-teal-dark);
+}
+
+/* Lost & Found Cards — Full Whole Photo Display Without Cropping */
+.lost-found-card {
+    background: #FFF;
+    border-radius: 24px;
+    border: 1px solid rgba(0,0,0,0.06);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+.lost-found-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-teal);
+}
+
+.lost-found-image-wrap {
+    position: relative;
+    height: 250px;
+    width: 100%;
+    overflow: hidden;
+    background-color: #F8FAFC;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    flex-shrink: 0;
+}
+.lost-found-image-wrap img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain !important;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+}
+.lost-found-card:hover .lost-found-image-wrap img {
+    transform: scale(1.03);
+}
+
+.lost-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    font-weight: 800;
+    font-size: 0.75rem;
+    color: #FFF;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 2;
+}
+.badge-lost { background-color: #EF4444; }
+.badge-found { background-color: #10B981; }
+
+/* Nearby Places Cards — Full Photo Display */
+.place-card-modern {
+    background: #FFF;
+    border-radius: 24px;
+    border: 1px solid rgba(0,0,0,0.06);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+.place-card-modern:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-teal);
+}
+
+.place-card-image-wrap {
+    position: relative;
+    height: 220px;
+    width: 100%;
+    overflow: hidden;
+    background-color: #F8FAFC;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    flex-shrink: 0;
+}
+.place-card-image-wrap img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain !important;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+}
+.place-card-modern:hover .place-card-image-wrap img {
+    transform: scale(1.03);
+}
+
+.place-type-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(4px);
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: var(--color-teal);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    z-index: 2;
+}
+
+/* Pet Details Large Image Wrap — Full Photo Display Without Cropping */
+.pet-detail-img-wrap {
+    position: relative;
+    height: 440px;
+    width: 100%;
+    overflow: hidden;
+    background-color: #F8FAFC;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+.pet-detail-img-wrap img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain !important;
+    object-position: center;
     display: block;
 }
 
-/* Floating Pill Badge on Hero Image */
-.hero-floating-pill-badge {
-    position: absolute;
-    bottom: 16px;
-    right: 16px;
-    background-color: #ffffff;
-    border-radius: 50rem;
-    padding: 0.55rem 1.15rem;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-    color: #0f172a;
-    font-size: 0.92rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
+/* Request Avatar Mini — Full Photo */
+.request-pet-avatar {
+    width: 75px;
+    height: 75px;
+    object-fit: contain !important;
+    background-color: #F8FAFC;
+    border: 1px solid rgba(0,0,0,0.06);
+    display: block;
 }
 
-/* Decorative paw print in hero background */
-.hero-deco-paw {
-    position: absolute;
-    bottom: 25px;
-    left: 45%;
-    color: rgba(255, 255, 255, 0.12);
-    font-size: 4rem;
-    pointer-events: none;
-}
-
-
-/* ==========================================================================
-   Statistics Impact Float Card
-   ========================================================================== */
-.stats-floating-card {
-    background: #ffffff;
-    border-radius: 26px !important;
-    box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.08) !important;
-    border: 1px solid #edf2f7 !important;
-}
-
-.stats-icon-circle {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.35rem;
-    flex-shrink: 0;
-}
-.icon-circle-blue { background-color: #e0edff; color: #1867e6; }
-.icon-circle-green { background-color: #dcfce7; color: #059669; }
-.icon-circle-red { background-color: #fee2e2; color: #ea2e3b; }
-.icon-circle-orange { background-color: #fef3c7; color: #d97706; }
-
-.stats-number {
-    font-size: 2.2rem;
-    font-weight: 900;
-    line-height: 1;
-    margin-bottom: 2px;
-}
-.stats-label {
-    font-size: 0.85rem;
+/* Filter Chips */
+.filter-chip {
+    padding: 8px 20px;
+    background: #FFF;
+    border: 1.5px solid rgba(0,0,0,0.1);
+    border-radius: var(--radius-pill);
     font-weight: 600;
-    color: #64748b;
-}
-
-@media (min-width: 992px) {
-    .border-end-lg {
-        border-right: 1px solid #e2e8f0;
-    }
-}
-
-
-/* ==========================================================================
-   Cards & Other Components
-   ========================================================================== */
-.card-custom {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    overflow: hidden;
-}
-.card-custom:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-hover);
-}
-
-.pet-img-container {
-    position: relative;
-    height: 240px;
-    overflow: hidden;
-    background-color: #f1f5f9;
-    border-top-left-radius: inherit;
-    border-top-right-radius: inherit;
-}
-.pet-img-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.card-custom:hover .pet-img-container img {
-    transform: scale(1.05);
-}
-.card-custom:hover .pet-img-container img {
-    transform: scale(1.06);
-}
-
-.pet-status-badge {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 0.3rem 0.75rem;
-    border-radius: 50rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    backdrop-filter: blur(4px);
-}
-.pet-species-badge {
-    position: absolute;
-    bottom: 12px;
-    left: 12px;
-    background: rgba(15, 23, 42, 0.75);
-    color: white;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.25rem 0.65rem;
-    border-radius: 50rem;
-}
-
-.badge-available { background-color: #10b981; color: white; }
-.badge-pending { background-color: #f59e0b; color: white; }
-.badge-adopted { background-color: #6b7280; color: white; }
-.badge-critical { background-color: #ef4444; color: white; }
-.badge-high { background-color: #f97316; color: white; }
-.badge-medium { background-color: #eab308; color: #1e293b; }
-.badge-low { background-color: #3b82f6; color: white; }
-
-
-/* ==========================================================================
-   PawBuddy Floating Assistant Button & Chatbot Widget
-   ========================================================================== */
-.pawbuddy-bubble-btn {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    background: #1867e6;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 25px -4px rgba(24, 103, 230, 0.55);
-    cursor: pointer;
-    z-index: 1050;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    border: 3px solid #ffffff;
-}
-.pawbuddy-bubble-btn:hover {
-    transform: scale(1.1);
-    box-shadow: 0 14px 30px -4px rgba(24, 103, 230, 0.7);
-}
-.pawbuddy-bubble-btn i {
-    font-size: 1.7rem;
-}
-
-.pawbuddy-chat-window {
-    position: fixed;
-    bottom: 98px;
-    right: 25px;
-    width: 390px;
-    height: 560px;
-    max-width: calc(100vw - 40px);
-    max-height: calc(100vh - 120px);
-    background: white;
-    border-radius: 1.25rem;
-    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.25);
-    z-index: 1049;
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid #e2e8f0;
-    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.pawbuddy-chat-window.open {
-    display: flex;
-}
-
-@keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px) scale(0.95); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.chat-header {
-    background: linear-gradient(135deg, #1254ec 0%, #1866ed 100%);
-    color: white;
-    padding: 1rem 1.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-.chat-body {
-    flex: 1;
-    padding: 1rem;
-    overflow-y: auto;
-    background-color: #f8fafc;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-.chat-msg {
-    max-width: 85%;
-    padding: 0.75rem 1rem;
-    border-radius: 1rem;
-    font-size: 0.88rem;
-    line-height: 1.45;
-    word-break: break-word;
-}
-.chat-msg.bot {
-    align-self: flex-start;
-    background: white;
-    color: #1e293b;
-    border-bottom-left-radius: 0.25rem;
-    border: 1px solid #e2e8f0;
-    box-shadow: var(--shadow-sm);
-}
-.chat-msg.user {
-    align-self: flex-end;
-    background: #1867e6;
-    color: white;
-    border-bottom-right-radius: 0.25rem;
-}
-.chat-footer {
-    padding: 0.75rem;
-    background: white;
-    border-top: 1px solid #e2e8f0;
-}
-.quick-prompts {
-    display: flex;
-    gap: 0.4rem;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-    scrollbar-width: none;
-}
-.quick-prompt-btn {
-    font-size: 0.72rem;
-    padding: 0.25rem 0.6rem;
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    border-radius: 50rem;
-    color: #334155;
-    white-space: nowrap;
-    cursor: pointer;
+    color: #4A5568;
+    text-decoration: none;
     transition: all 0.2s ease;
+    display: inline-block;
 }
-.quick-prompt-btn:hover {
-    background: #e2e8f0;
-    color: #1867e6;
+.filter-chip:hover, .filter-chip.active {
+    background: var(--color-teal);
+    color: #FFF !important;
+    border-color: var(--color-teal);
+    box-shadow: 0 4px 12px rgba(30, 93, 87, 0.2);
 }
 
-/* Map Containers */
-#rescue-map, #shelters-map {
-    height: 380px;
-    width: 100%;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-color);
+/* Status Badges */
+.status-badge-exact {
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+}
+.badge-status-pending { background-color: #FEF3C7; color: #D97706; }
+.badge-status-approved { background-color: #D1FAE5; color: #059669; }
+.badge-status-rejected { background-color: #FEE2E2; color: #DC2626; }
+
+/* Quote Banner */
+.quote-banner-teal {
+    background: linear-gradient(135deg, var(--color-teal), var(--color-teal-dark));
 }
 
 /* Footer */
-footer {
-    margin-top: auto;
-    background: #0f172a;
-    color: #94a3b8;
+.footer-pawconnect {
+    background: #FFF;
+    border-top: 1px solid rgba(30, 93, 87, 0.08);
 }
-footer a {
-    color: #cbd5e1;
+.footer-quote-pill {
+    display: inline-flex;
+    align-items: center;
+    background: var(--color-teal-light);
+    color: var(--color-teal-dark);
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+.footer-links a {
+    color: var(--text-muted);
     text-decoration: none;
     transition: color 0.2s ease;
 }
-footer a:hover {
-    color: #38bdf8;
-}
-
-/* ==========================================================================
-   PawBuddy AI Studio Banner & Tabs
-   ========================================================================== */
-.pawbuddy-studio-hero {
-    background: linear-gradient(115deg, #1254ec 0%, #1866ed 40%, #039dc6 78%, #00bca8 100%) !important;
-    border-radius: 28px;
-    color: #ffffff;
-    overflow: hidden;
-    box-shadow: 0 15px 35px -10px rgba(18, 84, 236, 0.35);
-}
-
-.badge-studio-pill {
-    background: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    font-weight: 700;
-    font-size: 0.88rem;
-    border-radius: 50rem;
-    padding: 0.4rem 1.15rem;
-}
-
-.studio-robot-avatar {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    background: #ffffff;
-    color: #1867e6;
-    font-size: 2.6rem;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.22);
-    border: 4px solid rgba(255, 255, 255, 0.65);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.studio-robot-avatar:hover {
-    transform: scale(1.08) rotate(6deg);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-.studio-deco-watermark {
-    position: absolute;
-    right: 40px;
-    bottom: -20px;
-    font-size: 11rem;
-    color: rgba(255, 255, 255, 0.08);
-    pointer-events: none;
-    z-index: 1;
-}
-
-#aiTabs .nav-link {
-    color: #475569;
-    font-size: 0.95rem;
-    transition: all 0.2s ease;
-}
-#aiTabs .nav-link.active {
-    background: #1867e6;
-    color: #ffffff !important;
-    box-shadow: 0 4px 14px rgba(24, 103, 230, 0.3);
-}
-#aiTabs .nav-link.active i {
-    color: #ffffff !important;
+.footer-links a:hover {
+    color: var(--color-teal);
 }

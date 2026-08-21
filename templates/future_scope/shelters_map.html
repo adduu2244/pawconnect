@@ -1,48 +1,71 @@
 {% extends "base.html" %}
+
 {% block content %}
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- Header Banner -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
-            <span class="badge bg-success-subtle text-success fw-bold px-3 py-1 rounded-pill">GPS Shelter Locator</span>
-            <h2 class="fw-bold mt-1 mb-0">Nearby Verified Animal Shelters & Clinics</h2>
-            <p class="text-muted small">Locate the closest medical aid centers and rescue facilities in Mumbai & Maharashtra</p>
+            <span class="badge bg-emerald-light text-emerald-primary fw-bold px-3 py-1 rounded-pill">Verified Rescue Network</span>
+            <h2 class="fw-bold mt-1 mb-0 display-6">Partner Animal Shelters &amp; Veterinary NGOs</h2>
+            <p class="text-muted small">Certified rescue shelters equipped for emergency admissions, inpatient medical care, and adoptions</p>
         </div>
+        <a href="{{ url_for('report_rescue') }}" class="btn btn-danger rounded-pill fw-bold shadow-sm">
+            <i class="fas fa-ambulance me-1"></i> Report Emergency Rescue
+        </a>
     </div>
 
+    <!-- Shelters Directory Cards Grid (No map widgets, clean textual cards) -->
     <div class="row g-4">
-        <div class="col-lg-8">
-            <div class="card card-custom p-3">
-                <div id="shelters-map"></div>
-            </div>
-        </div>
+        {% for s in shelters %}
+            <div class="col-md-6 col-lg-6">
+                <div class="card card-custom h-100 p-4 border-top border-4 border-primary shadow-sm">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <h5 class="fw-bold text-dark mb-0">{{ s.name }}</h5>
+                                <span class="badge bg-success-subtle text-success rounded-pill small"><i class="fas fa-check-circle me-1"></i>Verified</span>
+                            </div>
+                            <span class="small text-muted"><i class="fas fa-user-tie me-1"></i> Contact: {{ s.contact_person }}</span>
+                        </div>
+                        <span class="badge bg-primary px-3 py-2 rounded-pill small">
+                            Occupancy: {{ s.current_occupancy }}/{{ s.capacity }}
+                        </span>
+                    </div>
 
-        <div class="col-lg-4">
-            <div class="card card-custom p-3" style="max-height: 420px; overflow-y: auto;">
-                <h6 class="fw-bold text-dark mb-3"><i class="fas fa-list-ol text-primary me-2"></i> Partner Shelters Directory ({{ shelters|length }})</h6>
-                <div class="d-flex flex-column gap-2">
-                    {% for s in shelters %}
-                        <div class="p-3 bg-light rounded-3 border">
-                            <h6 class="fw-bold mb-1 text-primary">{{ s.name }}</h6>
-                            <p class="small text-muted mb-1"><i class="fas fa-map-marker-alt text-danger me-1"></i> {{ s.address }}, {{ s.city }}</p>
-                            <p class="small text-muted mb-1"><i class="fas fa-phone text-success me-1"></i> {{ s.phone }}</p>
-                            <div class="d-flex justify-content-between align-items-center mt-2">
-                                <span class="badge bg-success small">Capacity: {{ s.current_occupancy }}/{{ s.capacity }}</span>
-                                <a href="tel:{{ s.phone }}" class="btn btn-outline-success btn-sm rounded-pill py-0 px-2 small">Call Now</a>
+                    <p class="text-secondary small mb-3">{{ s.description }}</p>
+
+                    <div class="p-3 bg-subtle rounded-4 border mb-3">
+                        <div class="row g-2 small">
+                            <div class="col-12">
+                                <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                                <strong>Address:</strong> {{ s.address }}, {{ s.city }}, {{ s.state }}
+                            </div>
+                            <div class="col-sm-6">
+                                <i class="fas fa-phone text-success me-2"></i>
+                                <strong>Helpline:</strong> {{ s.phone }}
+                            </div>
+                            <div class="col-sm-6">
+                                <i class="fas fa-envelope text-primary me-2"></i>
+                                <strong>Email:</strong> {{ s.email }}
                             </div>
                         </div>
-                    {% endfor %}
+                    </div>
+
+                    <div class="mt-auto d-flex gap-2">
+                        <a href="tel:{{ s.phone }}" class="btn btn-success btn-sm rounded-pill flex-grow-1 fw-bold">
+                            <i class="fas fa-phone-alt me-1"></i> Call Emergency Helpline
+                        </a>
+                        <a href="mailto:{{ s.email }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                            <i class="fas fa-envelope me-1"></i> Email
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
+        {% else %}
+            <div class="col-12 text-center py-5 text-muted">
+                <p>No registered partner shelters found.</p>
+            </div>
+        {% endfor %}
     </div>
 </div>
-{% endblock %}
-{% block extra_js %}
-<script src="{{ url_for('static', filename='js/map.js') }}"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const sheltersData = {{ shelters_json|safe }};
-        initSheltersMap(sheltersData);
-    });
-</script>
 {% endblock %}

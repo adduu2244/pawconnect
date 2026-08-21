@@ -1,0 +1,96 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            {% if submitted %}
+                <!-- Confirmation State -->
+                <div class="card border-0 shadow-sm rounded-4 p-5 bg-white text-center">
+                    <div class="confirmation-icon-bubble mx-auto mb-3 bg-teal-subtle text-teal">
+                        <i class="fas fa-heart text-coral display-4"></i>
+                    </div>
+                    <h2 class="fw-bold text-dark mb-2">Thank You for Helping an Animal in Need!</h2>
+                    <p class="text-secondary lead mb-4" style="font-size: 1.1rem;">
+                        Your rescue report <strong>#REP-{{ "%04d"|format(report_id) }}</strong> for the animal reported at <em>{{ location }}</em> has been logged successfully.
+                    </p>
+                    <div class="p-3 bg-warm-cream rounded-4 border max-w-500 mx-auto text-start small mb-4">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i class="fas fa-check-circle text-success"></i>
+                            <span>Report broadcasted to local community volunteers</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fas fa-hospital text-teal"></i>
+                            <span>Nearby clinics alerted for emergency intake</span>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="{{ url_for('home') }}" class="btn btn-outline-teal rounded-pill px-4 py-2 fw-bold">
+                            <i class="fas fa-home me-1"></i> Return Home
+                        </a>
+                        <a href="{{ url_for('nearby.discover_nearby') }}" class="btn btn-teal rounded-pill px-4 py-2 fw-bold">
+                            <i class="fas fa-hospital me-1"></i> View Nearby Clinics
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <!-- Incident Report Form -->
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <div class="bg-danger text-white p-4 text-center">
+                        <h3 class="fw-bold mb-1"><i class="fas fa-ambulance me-2"></i> Report an Animal in Distress</h3>
+                        <p class="text-white-75 mb-0">Help alert nearby volunteers and caregivers about an injured or abandoned animal</p>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5 bg-white">
+                        <form action="{{ url_for('reports.report_animal') }}" method="POST" enctype="multipart/form-data">
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">Incident Type *</label>
+                                    <select name="incident_type" class="form-select rounded-3" required>
+                                        <option value="Injured Animal">Injured Animal (Accident / Wound)</option>
+                                        <option value="Abandoned Animal">Abandoned Animal / Litter</option>
+                                        <option value="Stray in Danger">Stray in Danger (Open Drain / Highway)</option>
+                                        <option value="Animal in Distress">Animal in Distress</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">Animal Type *</label>
+                                    <select name="animal_type" class="form-select rounded-3" required>
+                                        <option value="Dog">Dog</option>
+                                        <option value="Cat">Cat</option>
+                                        <option value="Cow / Cattle">Cow / Cattle</option>
+                                        <option value="Bird">Bird</option>
+                                        <option value="Other">Other Animal</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold small">Exact Location &amp; Landmark *</label>
+                                    <input type="text" name="location" class="form-control rounded-3" placeholder="e.g. Opposite Metro Station Gate 2, Link Road, Andheri West" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold small">Your Contact Information *</label>
+                                    <input type="text" name="contact_information" class="form-control rounded-3" value="{{ session.get('user_name', '') }} ({{ session.get('user_email', '') }})" placeholder="Phone number so nearby volunteers can coordinate" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold small">Photo of Animal / Situation (Optional)</label>
+                                    <input type="file" name="image" class="form-control rounded-3" accept="image/*">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold small">Incident Description &amp; Animal Condition *</label>
+                                    <textarea name="description" class="form-control rounded-3" rows="4" placeholder="Please describe the animal's physical state, visible wounds, behavior, and any immediate danger..." required></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-danger btn-lg rounded-pill py-3 fw-bold shadow">
+                                    <i class="fas fa-bullhorn me-2"></i> Submit Animal Report
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

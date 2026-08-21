@@ -1,67 +1,104 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
+
 {% block content %}
-<div class="container py-4">
+<div class="container py-4 py-lg-5">
+    <div class="mb-4">
+        <a href="{{ url_for('my_requests') }}" class="btn btn-outline-custom btn-sm rounded-pill px-3 py-2 fw-semibold">
+            <i class="fas fa-arrow-left me-1"></i> Back to My Requests
+        </a>
+    </div>
+
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card card-custom p-4 p-md-5">
-                <div class="text-center mb-4">
-                    <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-1 rounded-pill">Application Tracker</span>
-                    <h3 class="fw-bold mt-2">Adoption Request #{{ req.id }}</h3>
-                    <p class="text-muted small">Real-time status tracking for your pet adoption application</p>
-                </div>
-
-                <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 border mb-4">
-                    <img src="{{ req.pet.image_url if req.pet else '/static/img/default-avatar.png' }}" alt="Pet" class="rounded-circle" style="width: 65px; height: 65px; object-fit: cover;">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                <div class="bg-teal text-white p-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <div>
-                        <h5 class="fw-bold mb-0">{{ req.pet.name if req.pet else 'Pet' }}</h5>
-                        <p class="small text-muted mb-0">{{ req.pet.breed if req.pet else '' }} • {{ req.pet.species if req.pet else '' }}</p>
-                        <small class="text-secondary">Applicant: {{ req.full_name }} ({{ req.email }})</small>
+                        <span class="badge bg-white text-teal fw-bold mb-1">Application #PAW-{{ req.id }}</span>
+                        <h3 class="fw-bold mb-0">Adoption Request: {{ req.pet.name }}</h3>
                     </div>
+                    <span class="status-badge-exact badge-status-{{ req.status|lower }} fs-6 px-3 py-2">
+                        {{ req.status }}
+                    </span>
                 </div>
 
-                <div class="tracking-steps">
-                    <div class="tracking-step completed">
-                        <div class="step-icon"><i class="fas fa-file-check"></i></div>
-                        <div class="step-title">Submitted</div>
-                        <div class="step-date">{{ req.created_at.strftime('%d %b') if req.created_at else '' }}</div>
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <!-- Pet & Applicant Summary -->
+                    <div class="row g-4 mb-4 pb-4 border-bottom">
+                        <div class="col-md-6 d-flex align-items-center gap-3">
+                            <img src="{{ req.pet.image_url }}" alt="{{ req.pet.name }}" class="rounded-4 object-fit-cover shadow-sm" style="width: 80px; height: 80px;">
+                            <div>
+                                <h5 class="fw-bold mb-1">{{ req.pet.name }}</h5>
+                                <div class="text-muted small">{{ req.pet.breed }} • {{ req.pet.age_display }}</div>
+                                <span class="badge bg-teal-subtle text-teal rounded-pill mt-1">{{ req.pet.vaccination_status }}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-4 small">
+                                <div><strong>Applicant:</strong> {{ req.full_name }}</div>
+                                <div><strong>Contact:</strong> {{ req.phone }}</div>
+                                <div><strong>Location:</strong> {{ req.city }}</div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="tracking-step {% if req.status in ['under_review', 'approved', 'completed'] %}completed{% elif req.status == 'pending' %}active{% endif %}">
-                        <div class="step-icon"><i class="fas fa-search"></i></div>
-                        <div class="step-title">Shelter Review</div>
-                        <div class="step-date">{% if req.status != 'pending' %}In Progress{% endif %}</div>
-                    </div>
-                    <div class="tracking-step {% if req.status in ['approved', 'completed'] %}completed{% elif req.status == 'under_review' %}active{% endif %}">
-                        <div class="step-icon"><i class="fas fa-handshake"></i></div>
-                        <div class="step-title">Interaction & Approval</div>
-                    </div>
-                    <div class="tracking-step {% if req.status == 'completed' %}completed{% elif req.status == 'approved' %}active{% endif %}">
-                        <div class="step-icon"><i class="fas fa-home-heart"></i></div>
-                        <div class="step-title">Home Handover</div>
-                    </div>
-                </div>
 
-                <div class="p-4 rounded-3 {% if req.status == 'approved' or req.status == 'completed' %}bg-success-subtle border border-success{% elif req.status == 'rejected' %}bg-danger-subtle border border-danger{% else %}bg-light border{% endif %} mb-4">
-                    <h6 class="fw-bold mb-2">Current Status: <span class="text-uppercase">{{ req.status.replace('_', ' ') }}</span></h6>
-                    <p class="small mb-2">
-                        {% if req.status == 'pending' %}
-                            Your application is in queue and assigned to the guardian NGO. You will receive an update soon.
-                        {% elif req.status == 'under_review' %}
-                            The shelter team is currently reviewing your living situation and will reach out for a quick interaction.
-                        {% elif req.status == 'approved' %}
-                            🎉 Congratulations! Your adoption request is APPROVED. The shelter will arrange your meet & greet and handover.
-                        {% elif req.status == 'completed' %}
-                            🌟 Adoption finalized! Welcome your companion to their forever home.
-                        {% elif req.status == 'rejected' %}
-                            We are sorry, this application could not be approved for this specific pet's needs. We encourage you to browse other available pets!
-                        {% endif %}
-                    </p>
-                    {% if req.shelter_notes %}
-                        <div class="small mt-2 p-2 bg-white rounded border"><strong>Shelter Note:</strong> {{ req.shelter_notes }}</div>
+                    <!-- Visual Timeline -->
+                    <h5 class="fw-bold mb-4">Application Progress Timeline</h5>
+                    <div class="timeline-stepper">
+                        <!-- Step 1 -->
+                        <div class="timeline-step step-completed">
+                            <div class="step-icon-circle"><i class="fas fa-check"></i></div>
+                            <div class="step-content">
+                                <h6 class="fw-bold mb-1">1. Application Submitted</h6>
+                                <p class="text-muted small mb-0">Your request was submitted on {{ req.created_at.strftime('%b %d, %Y at %I:%M %p') }}</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="timeline-step {% if req.status|lower in ['pending', 'approved', 'completed', 'rejected'] %}step-completed{% else %}step-pending{% endif %}">
+                            <div class="step-icon-circle">
+                                {% if req.status|lower in ['approved', 'completed', 'rejected'] %}<i class="fas fa-check"></i>{% else %}<i class="fas fa-search"></i>{% endif %}
+                            </div>
+                            <div class="step-content">
+                                <h6 class="fw-bold mb-1">2. Review &amp; Verification</h6>
+                                <p class="text-muted small mb-0">Verification of living environment and pet suitability</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="timeline-step {% if req.status|lower in ['approved', 'completed'] %}step-completed{% elif req.status|lower == 'rejected' %}step-rejected{% else %}step-pending{% endif %}">
+                            <div class="step-icon-circle">
+                                {% if req.status|lower in ['approved', 'completed'] %}<i class="fas fa-check"></i>{% elif req.status|lower == 'rejected' %}<i class="fas fa-times"></i>{% else %}<i class="fas fa-calendar-alt"></i>{% endif %}
+                            </div>
+                            <div class="step-content">
+                                <h6 class="fw-bold mb-1">3. Decision &amp; Meet-and-Greet</h6>
+                                <p class="text-muted small mb-0">
+                                    {% if req.status|lower == 'approved' %}
+                                        Approved! Meet &amp; Greet scheduled with foster shelter.
+                                    {% elif req.status|lower == 'rejected' %}
+                                        Application not approved. Alternative matches recommended.
+                                    {% else %}
+                                        Awaiting shelter decision.
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="timeline-step {% if req.status|lower == 'completed' %}step-completed{% else %}step-pending{% endif %}">
+                            <div class="step-icon-circle"><i class="fas fa-home"></i></div>
+                            <div class="step-content">
+                                <h6 class="fw-bold mb-1">4. Welcome Home</h6>
+                                <p class="text-muted small mb-0">Final adoption handover and official registration</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if req.review_notes %}
+                        <div class="alert alert-info border-0 rounded-4 mt-4 mb-0">
+                            <strong><i class="fas fa-info-circle me-1"></i> Reviewer Feedback:</strong>
+                            <p class="mb-0 mt-1 small">{{ req.review_notes }}</p>
+                        </div>
                     {% endif %}
-                </div>
-
-                <div class="text-center">
-                    <a href="{{ url_for('user_profile') }}" class="btn btn-primary rounded-pill px-4">View All My Requests</a>
                 </div>
             </div>
         </div>

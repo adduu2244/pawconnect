@@ -1,33 +1,29 @@
 {% extends "base.html" %}
+
 {% block content %}
 <div class="container py-4">
-    <!-- Header Banner Matching High-Contrast PawConnect Theme -->
-    <div class="pawbuddy-studio-hero p-4 p-md-5 mb-4 position-relative">
+    <!-- Studio Header Banner -->
+    <div class="hero-card-container p-4 p-md-5 mb-4" style="background: var(--gradient-ai) !important;">
         <div class="row align-items-center">
             <div class="col-lg-8 z-2">
-                <span class="badge-studio-pill mb-3 d-inline-flex align-items-center gap-2">
-                    <i class="fas fa-brain text-warning"></i> AI Module • PawBuddy Studio
+                <span class="hero-badge-pill mb-3">
+                    <i class="fas fa-robot text-warning"></i> PawBuddy AI Intelligence Suite
                 </span>
                 <h1 class="display-6 fw-bold text-white mb-2">Intelligent Pet Adoption &amp; Rescue Advisor</h1>
-                <p class="lead mb-0 text-white-90" style="color: rgba(255, 255, 255, 0.92); font-size: 1.05rem; line-height: 1.6; max-width: 620px;">
-                    Harnessing AI to match you with compatible companion animals, provide emergency first-aid triage, and guide your adoption journey.
+                <p class="lead mb-0 text-white-90" style="font-size: 1.05rem; line-height: 1.6; max-width: 620px;">
+                    AI-powered pet personality matchmaker, emergency stray first-aid triage, and personalized adoption care guidance.
                 </p>
             </div>
             <div class="col-lg-4 text-center mt-4 mt-lg-0 z-2">
-                <div class="studio-robot-avatar d-inline-flex align-items-center justify-content-center">
+                <div class="d-inline-flex align-items-center justify-content-center bg-white text-primary rounded-circle shadow-lg" style="width: 100px; height: 100px; font-size: 2.8rem; border: 4px solid rgba(255,255,255,0.7);">
                     <i class="fas fa-robot"></i>
                 </div>
             </div>
         </div>
-
-        <!-- Decorative background subtle paw watermark -->
-        <div class="studio-deco-watermark d-none d-md-block">
-            <i class="fas fa-paw"></i>
-        </div>
     </div>
 
-    <!-- Navigation Tabs for 4 Core AI Capabilities -->
-    <ul class="nav nav-pills nav-fill mb-4 p-2 bg-white rounded-4 shadow-sm border gap-2" id="aiTabs" role="tablist">
+    <!-- Navigation Tabs for 4 AI Sub-modules -->
+    <ul class="nav nav-pills nav-fill mb-4 p-2 bg-white rounded-pill shadow-sm border gap-2" id="aiTabs" role="tablist">
         <li class="nav-item" role="presentation">
             <button class="nav-link active rounded-pill fw-bold py-2" id="match-tab" data-bs-toggle="tab" data-bs-target="#match-pane" type="button" role="tab">
                 <i class="fas fa-magic text-warning me-1"></i> AI Compatibility Quiz
@@ -50,17 +46,17 @@
         </li>
     </ul>
 
-    <!-- Tab Panes -->
+    <!-- Tab Panes Content -->
     <div class="tab-content" id="aiTabContent">
-        <!-- 1. AI Pet Compatibility Quiz -->
+        <!-- 1. AI Compatibility Quiz -->
         <div class="tab-pane fade show active" id="match-pane" role="tabpanel">
             <div class="row g-4">
                 <div class="col-lg-5">
                     <div class="card card-custom p-4">
-                        <h5 class="fw-bold mb-3"><i class="fas fa-sliders-h text-primary me-2"></i> Your Lifestyle &amp; Preferences</h5>
+                        <h5 class="fw-bold mb-3"><i class="fas fa-sliders-h text-primary me-2"></i> Your Lifestyle &amp; Home</h5>
                         <form id="ai-match-form">
                             <div class="mb-3">
-                                <label class="form-label small fw-bold">Preferred Pet Species</label>
+                                <label class="form-label small fw-bold text-muted">Preferred Companion</label>
                                 <select class="form-select rounded-3" id="pref-species">
                                     <option value="Any">Any Companion (Dog, Cat, Rabbit, Bird)</option>
                                     <option value="Dog">🐶 Dog</option>
@@ -70,7 +66,7 @@
                                 </select>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label small fw-bold">Your Living Space</label>
+                                <label class="form-label small fw-bold text-muted">Living Space</label>
                                 <select class="form-select rounded-3" id="pref-home">
                                     <option value="apartment">Apartment / Flat</option>
                                     <option value="house">Independent House with Yard</option>
@@ -78,15 +74,15 @@
                                 </select>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label small fw-bold">Daily Activity Level</label>
+                                <label class="form-label small fw-bold text-muted">Daily Activity Routine</label>
                                 <select class="form-select rounded-3" id="pref-activity">
-                                    <option value="moderate">Moderate (Daily walks &amp; play)</option>
+                                    <option value="moderate">Moderate (Daily walks &amp; gentle play)</option>
                                     <option value="high">High (Running, outdoor hiking)</option>
-                                    <option value="low">Low (Cozy indoor relaxed companion)</option>
+                                    <option value="low">Low (Cozy indoor cuddle buddy)</option>
                                 </select>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label small fw-bold">Hours Pet will Spend Alone Daily</label>
+                                <label class="form-label small fw-bold text-muted">Hours Pet will be Alone Daily</label>
                                 <input type="range" class="form-range" id="pref-alone" min="1" max="10" value="4" oninput="document.getElementById('alone-val').innerText = this.value">
                                 <div class="d-flex justify-content-between small text-muted">
                                     <span>1 hour</span>
@@ -94,18 +90,18 @@
                                     <span>10 hours</span>
                                 </div>
                             </div>
-                            <div class="mb-3">
+                            <div class="mb-4">
                                 <div class="form-check form-switch mb-2">
                                     <input class="form-check-input" type="checkbox" id="pref-kids" checked>
-                                    <label class="form-check-label small fw-semibold" for="pref-kids">Children at home</label>
+                                    <label class="form-check-label small fw-semibold" for="pref-kids">Children in household</label>
                                 </div>
                                 <div class="form-check form-switch">
                                     <input class="form-check-input" type="checkbox" id="pref-other-pets">
-                                    <label class="form-check-label small fw-semibold" for="pref-other-pets">Other pets at home</label>
+                                    <label class="form-check-label small fw-semibold" for="pref-other-pets">Other pets in household</label>
                                 </div>
                             </div>
-                            <button type="button" class="btn btn-primary w-100 rounded-pill fw-bold py-2 shadow-sm" id="btn-run-match">
-                                <i class="fas fa-magic me-1"></i> Calculate AI Compatibility
+                            <button type="button" class="btn btn-coral w-100 rounded-pill fw-bold py-2 shadow-sm" id="btn-run-match">
+                                <i class="fas fa-magic me-1"></i> Calculate AI Match
                             </button>
                         </form>
                     </div>
@@ -114,13 +110,14 @@
                 <div class="col-lg-7">
                     <div class="card card-custom p-4 h-100">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="fw-bold mb-0"><i class="fas fa-award text-warning me-2"></i> Top AI Recommendations</h5>
+                            <h5 class="fw-bold mb-0"><i class="fas fa-award text-warning me-2"></i> Matched Recommendations</h5>
                             <span class="badge bg-success px-3 py-1 rounded-pill" id="match-status-badge">Ready</span>
                         </div>
                         <div id="ai-results-container" class="row g-3">
                             <div class="col-12 text-center py-5 text-muted">
                                 <i class="fas fa-paw fs-1 mb-3 text-primary opacity-50"></i>
-                                <p>Click <strong>"Calculate AI Compatibility"</strong> to analyze all adoptable pets against your living routine!</p>
+                                <h6 class="fw-bold">Ready to find your match!</h6>
+                                <p class="small">Adjust your lifestyle criteria on the left and click <strong>Calculate AI Match</strong>.</p>
                             </div>
                         </div>
                     </div>
@@ -134,7 +131,7 @@
                 <div class="col-lg-6">
                     <div class="card card-custom p-4">
                         <h5 class="fw-bold text-danger mb-3"><i class="fas fa-kit-medical me-2"></i> Immediate Emergency First-Aid Procedures</h5>
-                        <p class="small text-muted">Quick reference guide while rescue ambulances or shelter teams are en route:</p>
+                        <p class="small text-muted">Step-by-step guidance while rescue ambulances or veterinary teams are en route:</p>
 
                         <div class="accordion accordion-flush" id="firstAidAccordion">
                             <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
@@ -145,10 +142,10 @@
                                 </h2>
                                 <div id="fa1" class="accordion-collapse collapse" data-bs-parent="#firstAidAccordion">
                                     <div class="accordion-body small">
-                                        • Apply direct, firm pressure with a clean cloth or gauze.<br>
-                                        • Do NOT use tourniquets unless trained.<br>
-                                        • Never administer human painkillers like Paracetamol/Ibuprofen.<br>
-                                        • Keep the animal warm and quiet to prevent shock.
+                                        • Apply direct, firm pressure with a clean cloth or sterile gauze.<br>
+                                        • Do NOT remove embedded glass or foreign objects yourself.<br>
+                                        • Keep the animal warm and minimize movement to prevent shock.<br>
+                                        • <strong>Never</strong> administer human painkillers (Ibuprofen / Paracetamol are toxic to pets).
                                     </div>
                                 </div>
                             </div>
@@ -156,92 +153,83 @@
                             <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed fw-bold text-warning bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#fa2">
-                                        ☀️ Heatstroke &amp; Heavy Panting
+                                        ☀️ Heatstroke &amp; Dehydration
                                     </button>
                                 </h2>
                                 <div id="fa2" class="accordion-collapse collapse" data-bs-parent="#firstAidAccordion">
                                     <div class="accordion-body small">
-                                        • Move into shade immediately.<br>
-                                        • Wet the paws, stomach, and ears with cool (not freezing) water.<br>
-                                        • Offer small sips of water; do not force drink.<br>
-                                        • Fan continuously to promote evaporation.
+                                        • Move animal into cool shade immediately.<br>
+                                        • Wet paws, neck, and abdomen with room temperature water (NOT ice water).<br>
+                                        • Provide small sips of clean fresh water with a pinch of electrolytes if conscious.
                                     </div>
                                 </div>
                             </div>
 
                             <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
                                 <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed fw-bold text-dark bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#fa3">
-                                        🐾 Neonatal Puppies / Kittens
+                                    <button class="accordion-button collapsed fw-bold text-primary bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#fa3">
+                                        🦴 Suspected Bone Fracture
                                     </button>
                                 </h2>
                                 <div id="fa3" class="accordion-collapse collapse" data-bs-parent="#firstAidAccordion">
                                     <div class="accordion-body small">
-                                        • Keep warm with a towel wrapped around a warm water bottle.<br>
-                                        • NEVER feed cows milk (causes fatal diarrhea).<br>
-                                        • Check if mother is nearby before taking them away.<br>
-                                        • Alert shelter foster teams via PawConnect.
+                                        • Do NOT attempt to straighten or set broken limbs.<br>
+                                        • Gently transport the animal using a flat wooden board, blanket, or cardboard stretcher.<br>
+                                        • Muzzle gently with a soft cloth if the animal snaps out of severe pain.
                                     </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="mt-4 p-3 bg-danger bg-opacity-10 border border-danger rounded-3 text-center">
-                            <strong class="text-danger d-block mb-1">Found an animal requiring immediate rescue?</strong>
-                            <a href="{{ url_for('report_rescue') }}" class="btn btn-danger btn-sm rounded-pill fw-bold mt-2 px-3 py-2 shadow-sm">
-                                <i class="fas fa-ambulance me-1"></i> Submit Emergency SOS Alert
-                            </a>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-lg-6">
-                    <div class="card card-custom p-4 h-100">
-                        <h5 class="fw-bold text-dark mb-3"><i class="fas fa-stethoscope text-primary me-2"></i> AI Triage Symptom Checker</h5>
-                        <p class="small text-muted">Type symptoms (e.g., "dog hit by car leg bleeding", "cat panting heavily") to get immediate steps:</p>
-                        
-                        <div class="input-group mb-3">
-                            <input type="text" id="triage-query" class="form-control rounded-start-pill ps-3" placeholder="Describe symptoms or emergency...">
-                            <button class="btn btn-primary fw-bold rounded-end-pill px-4" id="btn-triage-search" type="button">Analyze</button>
-                        </div>
-
-                        <div id="triage-result" class="p-3 bg-light rounded-3 border flex-grow-1">
-                            <div class="text-muted small text-center py-4">
-                                <i class="fas fa-heartbeat text-secondary fs-2 mb-2"></i>
-                                <p class="mb-0">Enter symptom keywords above to receive verified first-aid guidance.</p>
-                            </div>
+                    <div class="card card-custom p-4 text-center">
+                        <div class="fs-1 text-danger mb-2"><i class="fas fa-phone-volume"></i></div>
+                        <h5 class="fw-bold mb-2">Need Immediate On-Ground Shelter Rescue?</h5>
+                        <p class="text-muted small mb-4">Submit an instant emergency SOS report to dispatch local ambulance and rescue volunteers.</p>
+                        <div>
+                            <a href="{{ url_for('report_rescue') }}" class="btn btn-danger btn-lg rounded-pill px-5 fw-bold shadow">
+                                <i class="fas fa-ambulance me-2"></i> Report SOS Rescue Incident
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 3. Adoption & Care Guide -->
+        <!-- 3. Adoption Guide -->
         <div class="tab-pane fade" id="guide-pane" role="tabpanel">
             <div class="card card-custom p-4 p-md-5">
-                <h4 class="fw-bold mb-4 text-primary"><i class="fas fa-clipboard-list me-2"></i> Comprehensive Pet Adoption &amp; Preparation Guide</h4>
+                <h4 class="fw-bold mb-4"><i class="fas fa-clipboard-list text-success me-2"></i> First-Time Adopter Complete Checklist</h4>
                 <div class="row g-4">
-                    <div class="col-md-6">
-                        <div class="p-4 bg-light rounded-3 border h-100">
-                            <h5 class="fw-bold text-success mb-3"><i class="fas fa-check-double me-2"></i> The 5 Adoption Steps</h5>
-                            <ol class="small text-secondary d-flex flex-column gap-2 ps-3 mb-0">
-                                <li><strong>Browse Verified Pets</strong>: Review species, size, energy, and medical history.</li>
-                                <li><strong>Submit Online Application</strong>: Tell the shelter about your family, home, and schedule.</li>
-                                <li><strong>Shelter Interaction</strong>: Virtual or shelter interview with adoption counselors.</li>
-                                <li><strong>Meet &amp; Greet</strong>: Bond with the animal to ensure mutual chemistry.</li>
-                                <li><strong>Home Welcoming</strong>: Adoption certificate signoff and ongoing welfare check-ins.</li>
-                            </ol>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-subtle rounded-4 h-100">
+                            <h6 class="fw-bold text-primary mb-2">1. Home Preparation</h6>
+                            <ul class="small text-muted list-unstyled d-flex flex-column gap-2 mb-0">
+                                <li>• Pet-proof balcony &amp; windows</li>
+                                <li>• Food &amp; water bowls ready</li>
+                                <li>• Cozy bed or crate area</li>
+                            </ul>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="p-4 bg-light rounded-3 border h-100">
-                            <h5 class="fw-bold text-primary mb-3"><i class="fas fa-home me-2"></i> Pet-Proofing Checklist</h5>
-                            <ul class="list-unstyled small text-secondary d-flex flex-column gap-2 mb-0">
-                                <li><i class="fas fa-check text-success me-2"></i> Secure balcony grills &amp; window nets.</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Remove toxic houseplants (lilies, poinsettias).</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Conceal loose electrical wires and cleaners.</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Prepare high-nutrition pet food &amp; stainless bowls.</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Have local 24/7 veterinary contacts saved.</li>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-subtle rounded-4 h-100">
+                            <h6 class="fw-bold text-success mb-2">2. Veterinary Health</h6>
+                            <ul class="small text-muted list-unstyled d-flex flex-column gap-2 mb-0">
+                                <li>• Locate nearest 24/7 vet clinic</li>
+                                <li>• Annual vaccination schedule</li>
+                                <li>• Monthly anti-tick &amp; deworming</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-subtle rounded-4 h-100">
+                            <h6 class="fw-bold text-coral-primary mb-2">3. Adjustment Period (3-3-3 Rule)</h6>
+                            <ul class="small text-muted list-unstyled d-flex flex-column gap-2 mb-0">
+                                <li>• 3 days to decompress</li>
+                                <li>• 3 weeks to learn routine</li>
+                                <li>• 3 months to feel fully at home</li>
                             </ul>
                         </div>
                     </div>
@@ -249,20 +237,24 @@
             </div>
         </div>
 
-        <!-- 4. 24/7 AI Chatbot Full Page Studio -->
+        <!-- 4. 24/7 AI Chatbot -->
         <div class="tab-pane fade" id="chat-pane" role="tabpanel">
             <div class="card card-custom p-4">
-                <h5 class="fw-bold text-dark mb-3"><i class="fas fa-robot text-primary me-2"></i> Full Screen PawBuddy AI Chat</h5>
-                <div class="p-3 bg-light rounded-3 border mb-3" style="height: 380px; overflow-y: auto;" id="studio-chat-body">
-                    <div class="chat-msg bot mb-2">
-                        👋 Hello! I am <strong>PawBuddy</strong>. Ask me anything about pet adoption, emergency first-aid triage, or our partner shelters!
+                <h5 class="fw-bold mb-3"><i class="fas fa-robot text-primary me-2"></i> PawBuddy AI Interactive Assistant</h5>
+                <p class="small text-muted mb-4">Ask any pet welfare, nutritional, behavioral, or shelter procedure question:</p>
+                <div class="p-3 bg-subtle rounded-4 mb-3" style="min-height: 220px;" id="studio-chat-display">
+                    <div class="d-flex gap-2 align-items-start mb-3">
+                        <div class="bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="bg-white p-3 rounded-4 shadow-sm small text-dark">
+                            Hello! I am ready to answer your animal welfare queries. Try typing below or click the floating widget button on the bottom right!
+                        </div>
                     </div>
                 </div>
-                <div class="input-group">
-                    <input type="text" id="studio-chat-input" class="form-control rounded-start-pill ps-3" placeholder="Type your message or question...">
-                    <button class="btn btn-primary fw-bold rounded-end-pill px-4" id="studio-chat-send" type="button">
-                        <i class="fas fa-paper-plane me-1"></i> Send
-                    </button>
+                <div class="d-flex gap-2">
+                    <input type="text" class="form-control rounded-pill px-4" id="studio-chat-input" placeholder="Ask PawBuddy (e.g. Best diet for an adopted indie puppy?)...">
+                    <button class="btn btn-coral rounded-pill px-4 fw-bold" id="studio-chat-btn">Ask AI</button>
                 </div>
             </div>
         </div>
@@ -273,142 +265,39 @@
 {% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Compatibility Match Form
-    const btnMatch = document.getElementById('btn-run-match');
-    if (btnMatch) {
-        btnMatch.addEventListener('click', async () => {
-            btnMatch.disabled = true;
-            btnMatch.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Analyzing...';
-            
-            const payload = {
-                preferred_species: document.getElementById('pref-species').value,
-                home_type: document.getElementById('pref-home').value,
-                activity_level: document.getElementById('pref-activity').value,
-                time_alone_hours: parseInt(document.getElementById('pref-alone').value, 10),
-                has_kids: document.getElementById('pref-kids').checked,
-                other_pets: document.getElementById('pref-other-pets').checked
-            };
+    const studioInput = document.getElementById('studio-chat-input');
+    const studioBtn = document.getElementById('studio-chat-btn');
+    const studioDisplay = document.getElementById('studio-chat-display');
+
+    if (studioBtn && studioInput && studioDisplay) {
+        studioBtn.addEventListener('click', async () => {
+            const val = studioInput.value.trim();
+            if (!val) return;
+
+            studioDisplay.innerHTML += 
+                <div class="d-flex justify-content-end mb-3">
+                    <div class="bg-primary text-white p-3 rounded-4 shadow-sm small"></div>
+                </div>
+            ;
+            studioInput.value = '';
 
             try {
-                const res = await fetch('/api/pawbuddy/recommend', {
+                const res = await fetch('/api/pawbuddy/chat', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ message: val })
                 });
                 const data = await res.json();
-                const container = document.getElementById('ai-results-container');
-                container.innerHTML = '';
-
-                if (data.results && data.results.length > 0) {
-                    data.results.forEach(item => {
-                        const pet = item.pet;
-                        const score = item.compatibility_score;
-                        const reasonsHtml = item.reasons.map(r => `<li class="small text-muted"><i class="fas fa-check text-success me-1"></i>${r}</li>`).join('');
-
-                        const cardHtml = `
-                            <div class="col-md-6">
-                                <div class="card card-custom h-100 border p-3">
-                                    <div class="d-flex gap-3 align-items-center mb-2">
-                                        <img src="${pet.image_url}" alt="${pet.name}" class="rounded-3" style="width: 70px; height: 70px; object-fit: cover; object-position: center 25%;">
-                                        <div>
-                                            <h6 class="fw-bold mb-0 text-dark">${pet.name}</h6>
-                                            <small class="text-muted">${pet.breed} • ${pet.age_display}</small>
-                                            <div class="mt-1">
-                                                <span class="badge bg-primary rounded-pill font-monospace">${score}% Match</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <ul class="list-unstyled mb-3 ps-1">${reasonsHtml}</ul>
-                                    <div class="mt-auto d-flex gap-2">
-                                        <a href="/pets/${pet.id}" class="btn btn-primary btn-sm rounded-pill flex-grow-1 fw-bold">View Profile</a>
-                                        <a href="/adoption/apply/${pet.id}" class="btn btn-outline-success btn-sm rounded-pill">Adopt</a>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                        container.insertAdjacentHTML('beforeend', cardHtml);
-                    });
-                } else {
-                    container.innerHTML = '<div class="col-12 text-center text-muted py-4">No matching pets available at this time.</div>';
-                }
-            } catch (err) {
-                console.error(err);
-            } finally {
-                btnMatch.disabled = false;
-                btnMatch.innerHTML = '<i class="fas fa-magic me-1"></i> Calculate AI Compatibility';
+                studioDisplay.innerHTML += 
+                    <div class="d-flex gap-2 align-items-start mb-3">
+                        <div class="bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;"><i class="fas fa-robot"></i></div>
+                        <div class="bg-white p-3 rounded-4 shadow-sm small text-dark"></div>
+                    </div>
+                ;
+            } catch (e) {
+                studioDisplay.innerHTML += <div class="text-danger small">Network error. Please try again.</div>;
             }
         });
-    }
-
-    // 2. Symptom Checker
-    const btnTriage = document.getElementById('btn-triage-search');
-    const inputTriage = document.getElementById('triage-query');
-    if (btnTriage && inputTriage) {
-        const handleTriage = async () => {
-            const query = inputTriage.value.trim();
-            if (!query) return;
-            btnTriage.disabled = true;
-            btnTriage.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-
-            try {
-                const res = await fetch('/api/pawbuddy/chat', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: query })
-                });
-                const data = await res.json();
-                const container = document.getElementById('triage-result');
-                container.innerHTML = `
-                    <div class="card p-3 border-0 bg-white shadow-sm">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="fw-bold text-danger mb-0">${data.title || 'First-Aid Guidance'}</h6>
-                            ${data.severity ? `<span class="badge bg-danger">${data.severity} Urgency</span>` : ''}
-                        </div>
-                        <div class="small" style="white-space: pre-line;">${data.reply}</div>
-                    </div>
-                `;
-            } catch (err) {
-                console.error(err);
-            } finally {
-                btnTriage.disabled = false;
-                btnTriage.innerHTML = 'Analyze';
-            }
-        };
-
-        btnTriage.addEventListener('click', handleTriage);
-        inputTriage.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleTriage(); });
-    }
-
-    // 3. Studio Full Page Chat
-    const studioInput = document.getElementById('studio-chat-input');
-    const studioSend = document.getElementById('studio-chat-send');
-    const studioBody = document.getElementById('studio-chat-body');
-
-    if (studioInput && studioSend && studioBody) {
-        const sendStudioMsg = async () => {
-            const msg = studioInput.value.trim();
-            if (!msg) return;
-
-            studioBody.innerHTML += `<div class="chat-msg user mb-2">${msg}</div>`;
-            studioInput.value = '';
-            studioBody.scrollTop = studioBody.scrollHeight;
-
-            try {
-                const res = await fetch('/api/pawbuddy/chat', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: msg })
-                });
-                const data = await res.json();
-                studioBody.innerHTML += `<div class="chat-msg bot mb-2" style="white-space: pre-line;">${data.reply}</div>`;
-                studioBody.scrollTop = studioBody.scrollHeight;
-            } catch (err) {
-                console.error(err);
-            }
-        };
-
-        studioSend.addEventListener('click', sendStudioMsg);
-        studioInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendStudioMsg(); });
     }
 });
 </script>

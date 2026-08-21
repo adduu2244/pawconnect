@@ -1,0 +1,62 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+                <div class="text-center mb-4">
+                    <div class="brand-logo-icon mx-auto mb-3" style="width: 50px; height: 50px; font-size: 1.4rem;">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1 text-dark">Join PawConnect</h3>
+                    <p class="text-muted small">Create an account to adopt pets &amp; help animals in need</p>
+                </div>
+
+                <form action="{{ url_for('auth.register') }}" method="POST">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Full Name *</label>
+                            <input type="text" name="name" class="form-control rounded-3" placeholder="Aditi Sharma" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Phone Number</label>
+                            <input type="tel" name="phone" class="form-control rounded-3" placeholder="+91 98200 00000">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Email Address *</label>
+                        <input type="email" name="email" class="form-control rounded-3" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Password *</label>
+                            <input type="password" name="password" class="form-control rounded-3" placeholder="Min 6 characters" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Confirm Password *</label>
+                            <input type="password" name="confirm_password" class="form-control rounded-3" placeholder="Re-type password" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold small">Residential Address / City</label>
+                        <input type="text" name="address" class="form-control rounded-3" placeholder="Area, City (e.g., Bandra West, Mumbai)">
+                    </div>
+
+                    <button type="submit" class="btn btn-teal btn-lg w-100 rounded-pill fw-bold mb-3">
+                        Create Account
+                    </button>
+
+                    <div class="text-center small">
+                        <span class="text-muted">Already have an account?</span>
+                        <a href="{{ url_for('auth.login') }}" class="text-teal fw-bold text-decoration-none">Sign In</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

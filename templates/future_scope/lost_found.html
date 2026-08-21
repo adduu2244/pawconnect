@@ -1,141 +1,50 @@
 {% extends "base.html" %}
+
 {% block content %}
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
-            <span class="badge bg-warning-subtle text-warning fw-bold px-3 py-1 rounded-pill">Community Board</span>
-            <h2 class="fw-bold mt-1 mb-0">Lost &amp; Found Pets Directory</h2>
-            <p class="text-muted small">Helping reunite missing companions with their worried families</p>
+            <span class="badge bg-amber-light text-amber-dark fw-bold px-3 py-1 rounded-pill">Community Alerts</span>
+            <h2 class="fw-bold mt-1 mb-0 display-6">Lost &amp; Found Pets Bulletin</h2>
+            <p class="text-muted small">Reuniting lost pets with their worried families across Mumbai</p>
         </div>
-        <button type="button" class="btn btn-warning rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#postLostModal">
-            <i class="fas fa-plus me-1"></i> Post Lost / Found Pet
-        </button>
+        <a href="{{ url_for('report_rescue') }}" class="btn btn-coral rounded-pill fw-bold shadow-sm">
+            <i class="fas fa-plus me-1"></i> Post Lost/Found Report
+        </a>
     </div>
 
     <div class="row g-4">
-        {% for pet in lost_pets %}
+        {% for pet in pets %}
             <div class="col-md-6 col-lg-4">
-                <div class="card card-custom h-100">
-                    <div class="position-relative" style="height: 210px; overflow: hidden; border-top-left-radius: inherit; border-top-right-radius: inherit;">
-                        <img src="{{ pet.image_url or 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=80' }}" class="w-100 h-100" style="object-fit: cover; object-position: center 25%;">
-                        <span class="badge bg-{{ 'danger' if pet.report_type == 'Lost' else 'success' }} pet-status-badge">{{ pet.report_type }}</span>
+                <div class="pet-card-modern">
+                    <div class="pet-img-wrap">
+                        <img src="{{ pet.image_url }}" alt="{{ pet.pet_name or 'Lost Pet' }}">
+                        <span class="pet-tag-species">{{ pet.species }}</span>
+                        <span class="pet-tag-status {% if pet.report_type == 'lost' %}status-urgent{% else %}status-available{% endif %}">
+                            {{ pet.report_type|upper }}
+                        </span>
                     </div>
-                    <div class="card-body p-3 d-flex flex-column">
-                        <h5 class="fw-bold mb-1">{{ pet.pet_name or 'Unknown Companion' }}</h5>
-                        <p class="small text-muted mb-2">{{ pet.species }} • {{ pet.breed or 'Mixed' }} ({{ pet.color }})</p>
-                        <p class="small text-secondary mb-2"><i class="fas fa-map-marker-alt text-danger me-1"></i> Last Seen: <strong>{{ pet.last_seen_location }}</strong></p>
+                    <div class="pet-card-body">
+                        <h5 class="pet-name-title">{{ pet.pet_name or 'Unnamed Stray / Pet' }}</h5>
+                        <div class="pet-meta-row">
+                            <span><i class="fas fa-tag text-primary me-1"></i> {{ pet.breed or 'Unknown' }}</span>
+                            <span>•</span>
+                            <span>{{ pet.gender }}</span>
+                        </div>
+                        <p class="small text-muted mb-2"><i class="fas fa-map-marker-alt text-danger me-1"></i> {{ pet.last_seen_location }}, {{ pet.landmark }}</p>
                         <p class="small text-secondary mb-3">{{ pet.description }}</p>
-                        
-                        <div class="mt-auto p-2 bg-light rounded-3 border d-flex justify-content-between align-items-center">
-                            <span class="small text-muted"><i class="fas fa-user me-1"></i> {{ pet.contact_name }}</span>
-                            <a href="tel:{{ pet.contact_phone }}" class="btn btn-sm btn-primary rounded-pill"><i class="fas fa-phone me-1"></i> {{ pet.contact_phone }}</a>
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <span class="small text-muted"><i class="fas fa-phone text-success me-1"></i> {{ pet.contact_phone }}</span>
+                            <a href="tel:{{ pet.contact_phone }}" class="btn btn-sm btn-outline-success rounded-pill px-3">Call Finder</a>
                         </div>
                     </div>
                 </div>
             </div>
         {% else %}
             <div class="col-12 text-center py-5 text-muted">
-                <p>No active lost or found pet notices currently.</p>
+                <p>No lost or found pet reports currently logged.</p>
             </div>
         {% endfor %}
     </div>
 </div>
-
-<!-- Modal to Post Lost / Found Pet (With File Upload) -->
-<div class="modal fade" id="postLostModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content rounded-4 border-0 shadow-lg">
-            <div class="modal-header border-bottom">
-                <h5 class="modal-title fw-bold text-dark">Report a Lost or Found Pet</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <form method="POST" action="{{ url_for('post_lost_found') }}" enctype="multipart/form-data">
-                <div class="modal-body p-4">
-                    <div class="row g-3">
-                        <div class="col-6">
-                            <label class="form-label small fw-bold">Type *</label>
-                            <select name="report_type" class="form-select form-select-sm" required>
-                                <option value="Lost">Lost My Pet</option>
-                                <option value="Found">Found a Pet</option>
-                            </select>
-                        </div>
-                        <div class="col-6">
-                            <label class="form-label small fw-bold">Pet Name</label>
-                            <input type="text" name="pet_name" class="form-control form-control-sm" placeholder="e.g. Oscar">
-                        </div>
-                        <div class="col-6">
-                            <label class="form-label small fw-bold">Species *</label>
-                            <select name="species" class="form-select form-select-sm" required>
-                                <option value="Dog">Dog</option>
-                                <option value="Cat">Cat</option>
-                                <option value="Bird">Bird</option>
-                                <option value="Rabbit">Rabbit</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-                        <div class="col-6">
-                            <label class="form-label small fw-bold">Color / Markings</label>
-                            <input type="text" name="color" class="form-control form-control-sm" placeholder="e.g. Brown with white chest">
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label small fw-bold">Last Seen Location &amp; Date *</label>
-                            <input type="text" name="last_seen_location" class="form-control form-control-sm mb-2" required placeholder="Street / Area (e.g. Juhu Beach garden)">
-                            <input type="date" name="last_seen_date" class="form-control form-control-sm" required>
-                        </div>
-                        <div class="col-6">
-                            <label class="form-label small fw-bold">Contact Name *</label>
-                            <input type="text" name="contact_name" class="form-control form-control-sm" required placeholder="Your Name">
-                        </div>
-                        <div class="col-6">
-                            <label class="form-label small fw-bold">Contact Phone *</label>
-                            <input type="tel" name="contact_phone" class="form-control form-control-sm" required placeholder="+91 98765 43210">
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label small fw-bold">Description &amp; Identification Details *</label>
-                            <textarea name="description" class="form-control form-control-sm" rows="2" required placeholder="Collar details, distinct marks, microchip ID..."></textarea>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label small fw-bold">Upload Pet Photo *</label>
-                            <input type="file" name="pet_image_file" class="form-control form-control-sm" accept="image/*" required id="lost-img-file-input">
-                            <div class="form-text small text-muted">Upload a clear photo from your device to help identify the pet.</div>
-                            <div id="lost-img-preview-box" class="mt-2 d-none">
-                                <img id="lost-img-preview-tag" src="" alt="Selected Pet Photo Preview" class="rounded-3 border" style="max-height: 130px; width: auto; object-fit: cover;">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer border-top bg-light rounded-bottom-4">
-                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-warning btn-sm rounded-pill px-4 fw-bold shadow-sm">Publish Notice</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-{% endblock %}
-
-{% block extra_js %}
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const fileInput = document.getElementById('lost-img-file-input');
-    const previewBox = document.getElementById('lost-img-preview-box');
-    const previewTag = document.getElementById('lost-img-preview-tag');
-
-    if (fileInput && previewBox && previewTag) {
-        fileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    previewTag.src = event.target.result;
-                    previewBox.classList.remove('d-none');
-                };
-                reader.readAsDataURL(file);
-            } else {
-                previewBox.classList.add('d-none');
-            }
-        });
-    }
-});
-</script>
 {% endblock %}

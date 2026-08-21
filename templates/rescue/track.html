@@ -1,85 +1,60 @@
 {% extends "base.html" %}
+
 {% block content %}
 <div class="container py-4">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card card-custom p-4 p-md-5">
-                <div class="text-center mb-4">
-                    <span class="badge bg-danger-subtle text-danger fw-bold px-3 py-1 rounded-pill">Rescue Mission #{{ report.id }}</span>
-                    <h3 class="fw-bold mt-2">Live Rescue Status Tracker</h3>
-                    <p class="text-muted small">Tracking emergency response and medical treatment log</p>
-                </div>
-
-                <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 border mb-4">
-                    {% if report.image_url %}
-                        <img src="{{ report.image_url }}" alt="Rescue Animal" class="rounded-3" style="width: 80px; height: 80px; object-fit: cover;">
-                    {% else %}
-                        <div class="bg-danger text-white rounded-3 p-3 fs-3"><i class="fas fa-ambulance"></i></div>
-                    {% endif %}
+            <div class="card card-custom p-4 p-md-5 border-top border-4 border-danger shadow-lg">
+                <div class="d-flex justify-content-between align-items-start mb-4">
                     <div>
-                        <h5 class="fw-bold mb-1">{{ report.animal_type }} • {{ report.report_type }}</h5>
-                        <p class="small text-muted mb-1"><i class="fas fa-map-marker-alt text-danger me-1"></i> {{ report.location_address }} ({{ report.landmark or 'Mumbai' }})</p>
-                        <span class="badge badge-{{ report.urgency }} text-uppercase">Urgency: {{ report.urgency }}</span>
+                        <span class="badge bg-danger-subtle text-danger fw-bold px-3 py-1 rounded-pill">Live Rescue Status Tracker</span>
+                        <h2 class="fw-bold mt-2 mb-1 display-6">Rescue Case #{{ report.id }}</h2>
+                        <p class="text-muted small">Reported on {{ report.created_at.strftime('%d %b %Y, %I:%M %p') }}</p>
+                    </div>
+                    <span class="badge bg-danger fs-6 px-3 py-2 rounded-pill text-uppercase">{{ report.status }}</span>
+                </div>
+
+                <!-- 4-Stage Stepper -->
+                <div class="timeline-stepper">
+                    <div class="step-node completed">
+                        <div class="step-circle"><i class="fas fa-check"></i></div>
+                        <div class="step-label">Reported</div>
+                    </div>
+                    <div class="step-node {% if report.status in ['assigned', 'in_progress', 'resolved'] %}completed{% elif report.status == 'reported' %}active{% endif %}">
+                        <div class="step-circle"><i class="fas fa-ambulance"></i></div>
+                        <div class="step-label">Assigned</div>
+                    </div>
+                    <div class="step-node {% if report.status in ['in_progress', 'resolved'] %}completed{% elif report.status == 'assigned' %}active{% endif %}">
+                        <div class="step-circle"><i class="fas fa-notes-medical"></i></div>
+                        <div class="step-label">Under Care</div>
+                    </div>
+                    <div class="step-node {% if report.status == 'resolved' %}completed active{% endif %}">
+                        <div class="step-circle"><i class="fas fa-heart"></i></div>
+                        <div class="step-label">Resolved</div>
                     </div>
                 </div>
 
-                <!-- Stepper -->
-                <div class="tracking-steps">
-                    <div class="tracking-step completed">
-                        <div class="step-icon"><i class="fas fa-bell"></i></div>
-                        <div class="step-title">Reported</div>
-                        <div class="step-date">{{ report.created_at.strftime('%d %b %H:%M') if report.created_at else '' }}</div>
-                    </div>
-                    <div class="tracking-step {% if report.status in ['under_review', 'dispatched', 'rescued', 'sheltered', 'closed'] %}completed{% elif report.status == 'reported' %}active{% endif %}">
-                        <div class="step-icon"><i class="fas fa-clipboard-check"></i></div>
-                        <div class="step-title">Triage & Assigned</div>
-                    </div>
-                    <div class="tracking-step {% if report.status in ['dispatched', 'rescued', 'sheltered', 'closed'] %}completed{% elif report.status == 'under_review' %}active{% endif %}">
-                        <div class="step-icon"><i class="fas fa-ambulance"></i></div>
-                        <div class="step-title">NGO Dispatched</div>
-                    </div>
-                    <div class="tracking-step {% if report.status in ['rescued', 'sheltered', 'closed'] %}completed{% elif report.status == 'dispatched' %}active{% endif %}">
-                        <div class="step-icon"><i class="fas fa-heart-pulse"></i></div>
-                        <div class="step-title">Rescued & Treated</div>
-                    </div>
-                    <div class="tracking-step {% if report.status in ['sheltered', 'closed'] %}completed{% elif report.status == 'rescued' %}active{% endif %}">
-                        <div class="step-icon"><i class="fas fa-shield-cat"></i></div>
-                        <div class="step-title">Safe in Shelter</div>
-                    </div>
-                </div>
-
-                <!-- Assigned Shelter info -->
-                <div class="p-3 bg-light rounded-3 border mb-4">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <small class="text-muted d-block">Assigned Welfare Team:</small>
-                            <strong class="text-primary fs-6">{{ report.assigned_shelter.name if report.assigned_shelter else 'PawConnect Rapid Response Unit' }}</strong>
-                            <div class="small text-muted mt-1"><i class="fas fa-phone text-success me-1"></i> {{ report.assigned_shelter.phone if report.assigned_shelter else '+91 98201 23456' }}</div>
+                <!-- Case Details Card -->
+                <div class="p-4 bg-subtle rounded-4 border mb-4">
+                    <div class="row g-3 small">
+                        <div class="col-md-6">
+                            <strong>Animal:</strong> {{ report.animal_type }} ({{ report.report_type }})
                         </div>
-                        <span class="badge bg-primary px-3 py-2 text-uppercase">{{ report.status.replace('_', ' ') }}</span>
+                        <div class="col-md-6">
+                            <strong>Urgency:</strong> <span class="badge bg-danger">{{ report.urgency|upper }}</span>
+                        </div>
+                        <div class="col-12">
+                            <strong>Location:</strong> {{ report.location_address }}, Landmark: {{ report.landmark }}, {{ report.city }}
+                        </div>
+                        <div class="col-12">
+                            <strong>Description:</strong> {{ report.description }}
+                        </div>
                     </div>
                 </div>
 
-                <!-- Updates Log Timeline -->
-                <h6 class="fw-bold text-dark mb-3"><i class="fas fa-history text-secondary me-2"></i> Treatment & Dispatch History</h6>
-                <div class="border-start border-3 border-primary ps-3 ms-2 mb-4 d-flex flex-column gap-3">
-                    {% for update in report.updates %}
-                        <div class="bg-light p-3 rounded-3 border position-relative">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <strong class="text-dark small">{{ update.status_badge }}</strong>
-                                <small class="text-muted">{{ update.timestamp.strftime('%d %b, %H:%M') }}</small>
-                            </div>
-                            <p class="small text-secondary mb-1">{{ update.note }}</p>
-                            <small class="text-muted">Updated by: {{ update.updated_by }}</small>
-                        </div>
-                    {% else %}
-                        <div class="text-muted small fst-italic">Initial emergency alert logged. Dispatcher reviewing location.</div>
-                    {% endfor %}
-                </div>
-
-                <div class="text-center">
-                    <a href="{{ url_for('rescue_list') }}" class="btn btn-outline-danger rounded-pill px-4 me-2">View All Rescues</a>
-                    <a href="{{ url_for('user_profile') }}" class="btn btn-primary rounded-pill px-4">My Account</a>
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-custom rounded-pill px-4">Back to Home</a>
+                    <a href="{{ url_for('pawbuddy_studio') }}" class="btn btn-hero-ai rounded-pill px-4">Ask PawBuddy AI</a>
                 </div>
             </div>
         </div>

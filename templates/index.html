@@ -1,228 +1,115 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 
 {% block content %}
-<div class="hero-container-wrapper px-2 px-md-4 pt-2">
-    <!-- Curved Gradient Hero Card Matching Mockup -->
-    <section class="hero-curved-section">
-        <div class="container py-4 py-lg-5">
-            <div class="row align-items-center g-4 g-lg-5">
-                <!-- Left Hero Text Content -->
-                <div class="col-lg-6 z-2">
-                    <h1 class="hero-headline text-white mb-3">
-                        Connecting Animals in Need with People Who Care.<span class="hero-heart-accent"><i class="far fa-heart"></i><i class="fas fa-paw mini-paw"></i></span>
-                    </h1>
-                    <p class="hero-subtext mb-4">
-                        A smart, centralized animal welfare portal integrating intelligent pet matching, rapid emergency rescue reporting, and our AI Assistant PawBuddy.
-                    </p>
-                    
-                    <div class="d-flex flex-column gap-3">
-                        <!-- Button Row 1 -->
-                        <div class="d-flex flex-wrap gap-3">
-                            <a href="{{ url_for('browse_pets') }}" class="btn btn-hero-adopt">
-                                <i class="fas fa-paw me-2"></i> Adopt a Pet
-                            </a>
-                            <a href="{{ url_for('report_rescue') }}" class="btn btn-hero-rescue">
-                                <i class="fas fa-ambulance me-2"></i> Report Injured Animal
-                            </a>
-                        </div>
-                        <!-- Button Row 2 -->
-                        <div>
-                            <a href="{{ url_for('pawbuddy_studio') }}" class="btn btn-hero-ai">
-                                <i class="fas fa-robot me-2"></i> Ask PawBuddy AI
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Hero Image with 4 Pets & Floating Badge -->
-                <div class="col-lg-6 text-center z-2">
-                    <div class="hero-image-card-box position-relative d-inline-block">
-                        <img src="{{ url_for('static', filename='img/hero-pets.jpg') }}" 
-                             alt="Adoptable Pets - Golden Retriever, Tabby Cat, Puppy, Calico Cat" 
-                             class="hero-card-img img-fluid">
-                        
-                        <!-- Floating Pill Badge on Bottom Right -->
-                        <div class="hero-floating-pill-badge">
-                            <span>Every pet deserves a loving home</span>
-                            <i class="fas fa-heart text-danger ms-1"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Decorative background paw print trail -->
-        <div class="hero-deco-paw d-none d-md-block">
-            <i class="fas fa-paw"></i>
-        </div>
-    </section>
-
-    <!-- Floating Statistics Impact Card Container -->
-    <div class="container position-relative" style="margin-top: -42px; z-index: 10;">
-        <div class="stats-floating-card bg-white rounded-4 shadow-sm border p-3 p-md-4">
-            <div class="row text-center g-3 align-items-center">
-                <!-- 1. Pets Waiting for Home -->
-                <div class="col-6 col-lg-3 stats-col border-end-lg">
-                    <div class="d-flex align-items-center justify-content-center gap-3">
-                        <div class="stats-icon-circle icon-circle-blue">
-                            <i class="fas fa-paw"></i>
-                        </div>
-                        <div class="text-start">
-                            <div class="stats-number text-primary">{{ stats.pets_available }}</div>
-                            <div class="stats-label text-muted">Pets Waiting for Home</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. Successful Adoptions -->
-                <div class="col-6 col-lg-3 stats-col border-end-lg">
-                    <div class="d-flex align-items-center justify-content-center gap-3">
-                        <div class="stats-icon-circle icon-circle-green">
-                            <i class="fas fa-heart"></i>
-                        </div>
-                        <div class="text-start">
-                            <div class="stats-number text-success">{{ stats.adoptions_count }}</div>
-                            <div class="stats-label text-muted">Successful Adoptions</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. Rescue Missions Active/Resolved -->
-                <div class="col-6 col-lg-3 stats-col border-end-lg">
-                    <div class="d-flex align-items-center justify-content-center gap-3">
-                        <div class="stats-icon-circle icon-circle-red">
-                            <i class="fas fa-ambulance"></i>
-                        </div>
-                        <div class="text-start">
-                            <div class="stats-number text-danger">{{ stats.rescues_handled }}</div>
-                            <div class="stats-label text-muted">Rescue Missions<br class="d-none d-sm-inline"> Active/Resolved</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. Partner NGOs & Shelters -->
-                <div class="col-6 col-lg-3 stats-col">
-                    <div class="d-flex align-items-center justify-content-center gap-3">
-                        <div class="stats-icon-circle icon-circle-orange">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <div class="text-start">
-                            <div class="stats-number text-warning">{{ stats.shelters_count }}</div>
-                            <div class="stats-label text-muted">Partner NGOs &amp; Shelters</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Core Modules Section -->
-<section class="py-5 mt-4">
+<!-- Hero Section -->
+<section class="hero-poster-section py-4 py-lg-5">
     <div class="container">
-        <div class="text-center mb-5">
-            <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 rounded-pill text-uppercase">System Features</span>
-            <h2 class="fw-bold mt-2">Core Modules &amp; Comprehensive Features</h2>
-            <p class="text-muted">Building a complete digital ecosystem for animal welfare and rescue</p>
-        </div>
-        <div class="row g-4">
-            <div class="col-md-6 col-lg-3">
-                <div class="card card-custom h-100 p-4 border-top border-4 border-primary">
-                    <div class="text-primary fs-1 mb-3"><i class="fas fa-users-cog"></i></div>
-                    <h5 class="fw-bold mb-3">User Module</h5>
-                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2 mb-4">
-                        <li><i class="fas fa-check-circle text-primary me-2"></i> User Registration &amp; Login</li>
-                        <li><i class="fas fa-check-circle text-primary me-2"></i> Personal Profile &amp; History</li>
-                        <li><i class="fas fa-check-circle text-primary me-2"></i> Browse Available Pets</li>
-                        <li><i class="fas fa-check-circle text-primary me-2"></i> Search &amp; Multi-Filter Pets</li>
-                        <li><i class="fas fa-check-circle text-primary me-2"></i> Track Request Status</li>
-                    </ul>
-                    <a href="{{ url_for('browse_pets') }}" class="btn btn-outline-primary btn-sm rounded-pill mt-auto fw-bold">Explore Pets</a>
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-6 text-center text-lg-start">
+                <span class="badge badge-pill-coral mb-3"><i class="fas fa-heart me-1"></i> Adopt. Care. Connect.</span>
+                <h1 class="display-5 fw-bold text-dark mb-3">Find Your New Best Friend</h1>
+                <p class="text-secondary lead mb-4" style="font-size: 1.15rem; line-height: 1.7;">
+                    Adopt a pet, make a difference, and give a loving animal a forever home. Connect with verified rescued dogs, cats, birds, and rabbits waiting for a compassionate family.
+                </p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                    <a href="{{ url_for('pets.adopt_list') }}" class="btn btn-teal-lg rounded-pill px-4 py-3 fw-bold">
+                        <i class="fas fa-paw me-2"></i> Browse Pets
+                    </a>
+                    <a href="{{ url_for('reports.report_animal') }}" class="btn btn-outline-coral-lg rounded-pill px-4 py-3 fw-bold">
+                        <i class="fas fa-ambulance me-2"></i> Report an Animal
+                    </a>
+                </div>
+
+                <!-- Live Quick Stats Strip -->
+                <div class="row g-3 mt-4 pt-2 text-center text-lg-start">
+                    <div class="col-4">
+                        <h4 class="fw-bold text-teal mb-0">{{ stats.pets_available }}+</h4>
+                        <small class="text-muted">Pets Waiting</small>
+                    </div>
+                    <div class="col-4">
+                        <h4 class="fw-bold text-coral mb-0">{{ stats.adoptions_completed }}+</h4>
+                        <small class="text-muted">Adoptions Done</small>
+                    </div>
+                    <div class="col-4">
+                        <h4 class="fw-bold text-teal mb-0">{{ stats.places_count }}+</h4>
+                        <small class="text-muted">Nearby Clinics</small>
+                    </div>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="card card-custom h-100 p-4 border-top border-4 border-success">
-                    <div class="text-success fs-1 mb-3"><i class="fas fa-home"></i></div>
-                    <h5 class="fw-bold mb-3">Adoption Module</h5>
-                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2 mb-4">
-                        <li><i class="fas fa-check-circle text-success me-2"></i> Detailed Pet Profiles</li>
-                        <li><i class="fas fa-check-circle text-success me-2"></i> Breed, Age, Gender &amp; Size</li>
-                        <li><i class="fas fa-check-circle text-success me-2"></i> Vaccination &amp; Health Info</li>
-                        <li><i class="fas fa-check-circle text-success me-2"></i> Pet Availability Status</li>
-                        <li><i class="fas fa-check-circle text-success me-2"></i> Easy Adoption Application</li>
-                    </ul>
-                    <a href="{{ url_for('browse_pets') }}" class="btn btn-outline-success btn-sm rounded-pill mt-auto fw-bold">Adopt Today</a>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="card card-custom h-100 p-4 border-top border-4 border-danger">
-                    <div class="text-danger fs-1 mb-3"><i class="fas fa-hand-holding-medical"></i></div>
-                    <h5 class="fw-bold mb-3">Rescue Module</h5>
-                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2 mb-4">
-                        <li><i class="fas fa-check-circle text-danger me-2"></i> Report Injured Animals</li>
-                        <li><i class="fas fa-check-circle text-danger me-2"></i> Report Abandoned Pets</li>
-                        <li><i class="fas fa-check-circle text-danger me-2"></i> Photo &amp; Evidence Upload</li>
-                        <li><i class="fas fa-check-circle text-danger me-2"></i> GPS &amp; Map Pinpoint</li>
-                        <li><i class="fas fa-check-circle text-danger me-2"></i> Shelter Dispatch Tracking</li>
-                    </ul>
-                    <a href="{{ url_for('report_rescue') }}" class="btn btn-outline-danger btn-sm rounded-pill mt-auto fw-bold">Report Rescue</a>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="card card-custom h-100 p-4 border-top border-4 border-info">
-                    <div class="text-info fs-1 mb-3"><i class="fas fa-brain"></i></div>
-                    <h5 class="fw-bold mb-3">AI Module • PawBuddy</h5>
-                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2 mb-4">
-                        <li><i class="fas fa-check-circle text-info me-2"></i> AI Compatibility Matching</li>
-                        <li><i class="fas fa-check-circle text-info me-2"></i> Adoption Guidance &amp; Tips</li>
-                        <li><i class="fas fa-check-circle text-info me-2"></i> Emergency First-Aid Triage</li>
-                        <li><i class="fas fa-check-circle text-info me-2"></i> 24/7 Conversational Help</li>
-                        <li><i class="fas fa-check-circle text-info me-2"></i> Portal Navigation Assistant</li>
-                    </ul>
-                    <a href="{{ url_for('pawbuddy_studio') }}" class="btn btn-outline-info btn-sm rounded-pill mt-auto fw-bold">Launch PawBuddy</a>
+
+            <div class="col-lg-6 text-center">
+                <div class="hero-visual-grid position-relative">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=600&q=80" alt="Happy Labrador Dog" class="img-fluid rounded-4 shadow-sm hero-grid-img mb-3">
+                            <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=600&q=80" alt="Cute Rabbit" class="img-fluid rounded-4 shadow-sm hero-grid-img">
+                        </div>
+                        <div class="col-6 pt-4">
+                            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" alt="Adorable Tabby Cat" class="img-fluid rounded-4 shadow-sm hero-grid-img mb-3">
+                            <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=600&q=80" alt="Parakeet Bird" class="img-fluid rounded-4 shadow-sm hero-grid-img">
+                        </div>
+                    </div>
+                    <div class="floating-badge-verified">
+                        <i class="fas fa-shield-heart text-teal fs-5 me-2"></i>
+                        <div class="text-start">
+                            <div class="fw-bold small text-dark">Verified Health &amp; Care</div>
+                            <small class="text-muted">Vaccinated &amp; Loving Pets</small>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Featured Adoptable Pets -->
-<section class="py-5 bg-white border-top border-bottom">
+<!-- Featured Pets Section -->
+<section class="py-5 bg-warm-cream">
     <div class="container">
-        <div class="d-flex justify-content-between align-items-end mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
             <div>
-                <span class="badge bg-success-subtle text-success fw-bold px-3 py-1 rounded-pill">Meet Your Match</span>
-                <h2 class="fw-bold mt-1 mb-0">Pets Ready for Adoption</h2>
+                <span class="badge bg-teal-subtle text-teal fw-bold px-3 py-1 rounded-pill">Meet Your Companions</span>
+                <h2 class="fw-bold mt-1 mb-0 display-6">Featured Adoptable Pets</h2>
             </div>
-            <a href="{{ url_for('browse_pets') }}" class="btn btn-outline-primary rounded-pill btn-sm fw-bold">
+            <a href="{{ url_for('pets.adopt_list') }}" class="btn btn-outline-teal rounded-pill fw-bold px-4 py-2">
                 View All Pets <i class="fas fa-arrow-right ms-1"></i>
             </a>
         </div>
+
         <div class="row g-4">
             {% for pet in featured_pets %}
-                <div class="col-md-6 col-lg-3">
-                    <div class="card card-custom h-100">
-                        <div class="pet-img-container">
-                            <img src="{{ pet.image_url }}" alt="{{ pet.name }}">
-                            <span class="pet-species-badge"><i class="fas fa-paw me-1"></i> {{ pet.species }}</span>
-                            <span class="pet-status-badge badge-{{ pet.status }}">{{ pet.status }}</span>
+                <div class="col-md-6 col-lg-4">
+                    <div class="pet-card-exact shadow-sm h-100 d-flex flex-column">
+                        <div class="pet-card-image-wrap">
+                            <img src="{{ pet.image }}" alt="{{ pet.name }}">
+                            <span class="pet-species-pill">{{ pet.species }}</span>
+                            <span class="pet-status-pill status-{{ pet.availability|lower }}">{{ pet.availability }}</span>
                         </div>
-                        <div class="card-body p-3 d-flex flex-column">
-                            <div class="d-flex justify-content-between align-items-start mb-1">
-                                <h5 class="card-title fw-bold mb-0 text-dark">{{ pet.name }}</h5>
-                                <span class="badge bg-light text-dark border">{{ pet.gender }}</span>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h4 class="fw-bold pet-card-name mb-0">{{ pet.name }}</h4>
+                                <span class="badge bg-light text-dark rounded-pill">{{ pet.gender }}</span>
                             </div>
-                            <p class="text-muted small mb-2">{{ pet.breed }} • {{ pet.age_display }}</p>
-                            <p class="card-text small text-secondary mb-3">
-                                {{ pet.description[:85] }}...
+                            <div class="text-muted small mb-2">
+                                <i class="fas fa-tag me-1 text-teal"></i> {{ pet.breed }} • {{ pet.age_display }}
+                            </div>
+                            <div class="text-muted small mb-3">
+                                <i class="fas fa-map-marker-alt text-danger me-1"></i> {{ pet.location }}
+                            </div>
+                            <p class="text-secondary small flex-grow-1 mb-3">
+                                {{ pet.description[:110] }}...
                             </p>
-                            <div class="mt-auto d-flex gap-2">
-                                <a href="{{ url_for('pet_detail', pet_id=pet.id) }}" class="btn btn-primary btn-sm rounded-pill flex-grow-1 fw-bold">
-                                    View Profile
+                            
+                            <div class="d-flex gap-2 mt-auto">
+                                <a href="{{ url_for('pets.pet_details', pet_id=pet.pet_id) }}" class="btn btn-outline-teal btn-sm rounded-pill flex-grow-1 fw-bold py-2">
+                                    View Details
                                 </a>
-                                <a href="{{ url_for('apply_adoption', pet_id=pet.id) }}" class="btn btn-outline-success btn-sm rounded-pill">
-                                    Adopt
-                                </a>
+                                {% if pet.availability|lower == 'available' %}
+                                    <a href="{{ url_for('adoption.adoption_form', pet_id=pet.pet_id) }}" class="btn btn-teal btn-sm rounded-pill px-4 fw-bold py-2">
+                                        Adopt
+                                    </a>
+                                {% else %}
+                                    <button class="btn btn-secondary btn-sm rounded-pill px-3 fw-bold py-2" disabled>Unavailable</button>
+                                {% endif %}
                             </div>
                         </div>
                     </div>
@@ -232,87 +119,163 @@
     </div>
 </section>
 
-<!-- System Workflows Showcase -->
-<section class="py-5 bg-light">
+<!-- How PawConnect Works (6 Simple Steps) -->
+<section class="py-5">
     <div class="container">
         <div class="text-center mb-5">
-            <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 rounded-pill text-uppercase">Workflows</span>
-            <h2 class="fw-bold mt-2">How PawConnect Operates</h2>
-            <p class="text-muted">Standardized, intuitive flows ensuring fast response times and happy homes</p>
+            <span class="badge bg-teal-subtle text-teal fw-bold px-3 py-2 rounded-pill text-uppercase">Adoption Process</span>
+            <h2 class="fw-bold mt-2 display-6">How PawConnect Works</h2>
+            <p class="text-muted">Your clear, straightforward journey to welcoming a pet into your life</p>
         </div>
-        <div class="row g-4">
-            <div class="col-lg-6">
-                <div class="card card-custom p-4 h-100">
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        <span class="badge bg-success p-2 rounded-circle"><i class="fas fa-heart"></i></span>
-                        <h5 class="fw-bold mb-0">Adoption Flow</h5>
+
+        <div class="row g-4 justify-content-center">
+            <!-- Step 1 -->
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="step-card-circle text-center">
+                    <div class="step-number-bubble">1</div>
+                    <div class="step-icon-wrap mt-3 mb-2">
+                        <i class="fas fa-user-plus text-teal"></i>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center text-center my-3 g-2 flex-wrap">
-                        <div class="p-2">
-                            <div class="bg-primary text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="fas fa-user-check"></i></div>
-                            <small class="fw-bold d-block">1. User Login</small>
-                        </div>
-                        <i class="fas fa-arrow-right text-muted d-none d-sm-block"></i>
-                        <div class="p-2">
-                            <div class="bg-primary text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="fas fa-search"></i></div>
-                            <small class="fw-bold d-block">2. Browse Pets</small>
-                        </div>
-                        <i class="fas fa-arrow-right text-muted d-none d-sm-block"></i>
-                        <div class="p-2">
-                            <div class="bg-primary text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="fas fa-file-alt"></i></div>
-                            <small class="fw-bold d-block">3. Submit Form</small>
-                        </div>
-                        <i class="fas fa-arrow-right text-muted d-none d-sm-block"></i>
-                        <div class="p-2">
-                            <div class="bg-success text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="fas fa-check-double"></i></div>
-                            <small class="fw-bold d-block">4. Track Status</small>
-                        </div>
-                    </div>
+                    <h6 class="fw-bold mb-1 small">Create Account</h6>
+                    <p class="text-muted" style="font-size: 0.8rem;">Register or log into your PawConnect profile</p>
                 </div>
             </div>
-            <div class="col-lg-6">
-                <div class="card card-custom p-4 h-100">
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        <span class="badge bg-danger p-2 rounded-circle"><i class="fas fa-ambulance"></i></span>
-                        <h5 class="fw-bold mb-0">Rescue Flow</h5>
+
+            <!-- Step 2 -->
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="step-card-circle text-center">
+                    <div class="step-number-bubble">2</div>
+                    <div class="step-icon-wrap mt-3 mb-2">
+                        <i class="fas fa-search text-teal"></i>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center text-center my-3 g-2 flex-wrap">
-                        <div class="p-2">
-                            <div class="bg-danger text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="fas fa-exclamation-triangle"></i></div>
-                            <small class="fw-bold d-block">1. Find Animal</small>
-                        </div>
-                        <i class="fas fa-arrow-right text-muted d-none d-sm-block"></i>
-                        <div class="p-2">
-                            <div class="bg-danger text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="fas fa-camera"></i></div>
-                            <small class="fw-bold d-block">2. GPS &amp; Photo</small>
-                        </div>
-                        <i class="fas fa-arrow-right text-muted d-none d-sm-block"></i>
-                        <div class="p-2">
-                            <div class="bg-danger text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="fas fa-database"></i></div>
-                            <small class="fw-bold d-block">3. Request Stored</small>
-                        </div>
-                        <i class="fas fa-arrow-right text-muted d-none d-sm-block"></i>
-                        <div class="p-2">
-                            <div class="bg-danger text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;"><i class="fas fa-truck-medical"></i></div>
-                            <small class="fw-bold d-block">4. NGO Dispatched</small>
-                        </div>
+                    <h6 class="fw-bold mb-1 small">Explore Pets</h6>
+                    <p class="text-muted" style="font-size: 0.8rem;">Browse dogs, cats, birds, and rabbits with filters</p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="step-card-circle text-center">
+                    <div class="step-number-bubble">3</div>
+                    <div class="step-icon-wrap mt-3 mb-2">
+                        <i class="fas fa-id-card text-teal"></i>
                     </div>
+                    <h6 class="fw-bold mb-1 small">View Details</h6>
+                    <p class="text-muted" style="font-size: 0.8rem;">Check verified health cards and temperament</p>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="step-card-circle text-center">
+                    <div class="step-number-bubble">4</div>
+                    <div class="step-icon-wrap mt-3 mb-2">
+                        <i class="fas fa-file-signature text-teal"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1 small">Submit Request</h6>
+                    <p class="text-muted" style="font-size: 0.8rem;">Fill out the quick adoption questionnaire</p>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="step-card-circle text-center">
+                    <div class="step-number-bubble">5</div>
+                    <div class="step-icon-wrap mt-3 mb-2">
+                        <i class="fas fa-clock text-teal"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1 small">Track Request</h6>
+                    <p class="text-muted" style="font-size: 0.8rem;">Monitor real-time status in My Requests</p>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="step-card-circle text-center">
+                    <div class="step-number-bubble">6</div>
+                    <div class="step-icon-wrap mt-3 mb-2">
+                        <i class="fas fa-home-heart text-coral"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1 small">Forever Home</h6>
+                    <p class="text-muted" style="font-size: 0.8rem;">Complete adoption and give a pet a loving home</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Call to Action Banner -->
-<section class="py-5 bg-dark text-white text-center">
+<!-- Why PawConnect? (4 Simple Cards) -->
+<section class="py-5 bg-warm-cream">
     <div class="container">
-        <h2 class="display-6 fw-bold mb-3">Every Paw Deserves a Safe Home. ❤️</h2>
-        <p class="lead text-white-50 mb-4" style="max-width: 700px; margin: 0 auto;">
-            Join our mission to reduce animal suffering, speed up medical rescues, and find loving lifelong families for rescued pets.
-        </p>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="{{ url_for('browse_pets') }}" class="btn btn-primary btn-lg rounded-pill px-4 fw-bold">Find Your Pet</a>
-            <a href="{{ url_for('donate_page') }}" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-bold">Support Rescue Fund</a>
+        <div class="text-center mb-5">
+            <h3 class="fw-bold text-teal d-flex align-items-center justify-content-center gap-2">
+                <i class="fas fa-paw"></i> Why Choose PawConnect?
+            </h3>
+            <p class="text-muted">A dedicated animal welfare platform designed with care and empathy</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- 1. Easy & Accessible -->
+            <div class="col-md-6 col-lg-3">
+                <div class="why-card p-4 text-center rounded-4 border bg-white shadow-sm h-100">
+                    <div class="why-icon-bubble bg-teal-subtle text-teal mx-auto mb-3">
+                        <i class="fas fa-hands-holding-heart"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Easy &amp; Accessible</h5>
+                    <p class="text-muted small mb-0">Simple, intuitive platform built for every animal lover to connect with pets.</p>
+                </div>
+            </div>
+
+            <!-- 2. Safe & Reliable -->
+            <div class="col-md-6 col-lg-3">
+                <div class="why-card p-4 text-center rounded-4 border bg-white shadow-sm h-100">
+                    <div class="why-icon-bubble bg-coral-subtle text-coral mx-auto mb-3">
+                        <i class="fas fa-shield-check"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Safe &amp; Reliable</h5>
+                    <p class="text-muted small mb-0">Your adoption requests, reports, and contact info are secure with us.</p>
+                </div>
+            </div>
+
+            <!-- 3. Make a Difference -->
+            <div class="col-md-6 col-lg-3">
+                <div class="why-card p-4 text-center rounded-4 border bg-white shadow-sm h-100">
+                    <div class="why-icon-bubble bg-teal-subtle text-teal mx-auto mb-3">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Make a Difference</h5>
+                    <p class="text-muted small mb-0">Every successful adoption and rescued stray changes a precious animal's life.</p>
+                </div>
+            </div>
+
+            <!-- 4. Community Driven -->
+            <div class="col-md-6 col-lg-3">
+                <div class="why-card p-4 text-center rounded-4 border bg-white shadow-sm h-100">
+                    <div class="why-icon-bubble bg-coral-subtle text-coral mx-auto mb-3">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Community Driven</h5>
+                    <p class="text-muted small mb-0">Join a compassionate community uniting lost pets and supporting local shelters.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA Quote Banner -->
+<section class="quote-banner-teal py-5 text-center">
+    <div class="container">
+        <h2 class="display-6 text-white fw-bold mb-3 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-paw"></i> Every Paw Deserves Love. Every Life Matters. <i class="fas fa-heart"></i>
+        </h2>
+        <p class="text-white-75 lead mb-4">Start your journey today by discovering adoptable pets or helping animals in need.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="{{ url_for('pets.adopt_list') }}" class="btn btn-light rounded-pill px-4 py-3 fw-bold text-teal shadow">
+                <i class="fas fa-search me-1"></i> Explore Adoptable Pets
+            </a>
+            <a href="{{ url_for('nearby.discover_nearby') }}" class="btn btn-outline-light rounded-pill px-4 py-3 fw-bold">
+                <i class="fas fa-hospital me-1"></i> Find Nearby Clinics
+            </a>
         </div>
     </div>
 </section>

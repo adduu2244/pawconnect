@@ -1,112 +1,97 @@
-// PawBuddy AI Assistant Client Controller
-
+﻿// PawBuddy AI Floating Chatbox Handler
 document.addEventListener('DOMContentLoaded', () => {
     const bubbleBtn = document.getElementById('pawbuddy-bubble');
     const chatWindow = document.getElementById('pawbuddy-chat');
-    const closeBtn = document.getElementById('pawbuddy-close');
-    const chatBody = document.getElementById('pawbuddy-body');
+    const closeBtn = document.getElementById('close-pawbuddy-chat');
+    const chatForm = document.getElementById('pawbuddy-form');
     const chatInput = document.getElementById('pawbuddy-input');
-    const sendBtn = document.getElementById('pawbuddy-send');
-    const quickPrompts = document.querySelectorAll('.quick-prompt-btn');
+    const messagesContainer = document.getElementById('pawbuddy-messages');
 
-    if (bubbleBtn && chatWindow) {
-        bubbleBtn.addEventListener('click', () => {
-            chatWindow.classList.toggle('open');
-            if (chatWindow.classList.contains('open')) {
-                chatInput.focus();
-                scrollToBottom();
-            }
-        });
+    if (!bubbleBtn || !chatWindow) return;
 
-        if (closeBtn) {
-            closeBtn.addEventListener('click', () => {
-                chatWindow.classList.remove('open');
-            });
+    // Toggle Chat Window
+    bubbleBtn.addEventListener('click', () => {
+        if (chatWindow.style.display === 'flex') {
+            chatWindow.style.display = 'none';
+        } else {
+            chatWindow.style.display = 'flex';
+            if (chatInput) chatInput.focus();
         }
-    }
-
-    function scrollToBottom() {
-        if (chatBody) {
-            chatBody.scrollTop = chatBody.scrollHeight;
-        }
-    }
-
-    function renderMarkdown(text) {
-        if (!text) return '';
-        // Basic markdown formatting converter
-        let html = text
-            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-            .replace(/\*(.*?)\*/g, '<em>$1</em>')
-            .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" class="text-primary fw-bold text-decoration-underline">$1</a>')
-            .replace(/\n/g, '<br>');
-        return html;
-    }
-
-    async function sendPawBuddyMessage(message) {
-        if (!message || !message.trim()) return;
-
-        // Append user message
-        const userDiv = document.createElement('div');
-        userDiv.className = 'chat-msg user';
-        userDiv.textContent = message;
-        chatBody.appendChild(userDiv);
-        chatInput.value = '';
-        scrollToBottom();
-
-        // Append loading indicator
-        const loadingDiv = document.createElement('div');
-        loadingDiv.className = 'chat-msg bot loading';
-        loadingDiv.innerHTML = '<i class="fas fa-spinner fa-spin me-2 text-primary"></i> PawBuddy is thinking...';
-        chatBody.appendChild(loadingDiv);
-        scrollToBottom();
-
-        try {
-            const res = await fetch('/api/pawbuddy/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: message })
-            });
-
-            const data = await res.json();
-            loadingDiv.remove();
-
-            const botDiv = document.createElement('div');
-            botDiv.className = 'chat-msg bot';
-            botDiv.innerHTML = renderMarkdown(data.reply);
-            chatBody.appendChild(botDiv);
-            scrollToBottom();
-        } catch (err) {
-            loadingDiv.remove();
-            const errDiv = document.createElement('div');
-            errDiv.className = 'chat-msg bot text-danger';
-            errDiv.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i> Sorry, PawBuddy had trouble connecting. Please try again.';
-            chatBody.appendChild(errDiv);
-            scrollToBottom();
-        }
-    }
-
-    if (sendBtn && chatInput) {
-        sendBtn.addEventListener('click', () => {
-            sendPawBuddyMessage(chatInput.value);
-        });
-
-        chatInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                sendPawBuddyMessage(chatInput.value);
-            }
-        });
-    }
-
-    quickPrompts.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const prompt = btn.getAttribute('data-prompt');
-            if (prompt) {
-                if (chatWindow && !chatWindow.classList.contains('open')) {
-                    chatWindow.classList.add('open');
-                }
-                sendPawBuddyMessage(prompt);
-            }
-        });
     });
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            chatWindow.style.display = 'none';
+        });
+    }
+
+    // Quick Prompt Chips
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('btn-prompt-chip')) {
+            const promptText = e.target.getAttribute('data-prompt');
+            if (promptText) {
+                sendMessage(promptText);
+            }
+        }
+    });
+
+    // Handle Form Submit
+    if (chatForm) {
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msg = chatInput.value.trim();
+            if (!msg) return;
+            chatInput.value = '';
+            sendMessage(msg);
+        });
+    }
+
+    function appendMessage(text, isUser = false) {
+        const bubble = document.createElement('div');
+        bubble.className = `chat-bubble ${isUser ? 'chat-bubble-user' : 'chat-bubble-ai'}`;
+        
+        if (!isUser) {
+            // Format basic markdown bold and newlines
+            let formatted = text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/### (.*?)\n/g, '<h6 class="fw-bold text-teal mt-1 mb-1">$1</h6>')
+                .replace(/- (.*?)\n/g, '• $1<br>')
+                .replace(/\n/g, '<br>');
+            bubble.innerHTML = `<div class="fw-bold small text-teal mb-1"><i class="fas fa-paw me-1"></i> PawBuddy</div>` + formatted;
+        } else {
+            bubble.textContent = text;
+        }
+
+        messagesContainer.appendChild(bubble);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function sendMessage(text) {
+        appendMessage(text, true);
+
+        // Show typing indicator
+        const typingIndicator = document.createElement('div');
+        typingIndicator.className = 'chat-bubble chat-bubble-ai text-muted small fst-italic';
+        typingIndicator.id = 'typing-indicator';
+        typingIndicator.innerHTML = '<i class="fas fa-paw fa-spin me-1 text-teal"></i> PawBuddy is thinking...';
+        messagesContainer.appendChild(typingIndicator);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+        fetch('/api/pawbuddy/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text })
+        })
+        .then(res => res.json())
+        .then(data => {
+            const ind = document.getElementById('typing-indicator');
+            if (ind) ind.remove();
+            appendMessage(data.reply || "PawConnect is happy to assist you! Feel free to ask more.");
+        })
+        .catch(err => {
+            const ind = document.getElementById('typing-indicator');
+            if (ind) ind.remove();
+            appendMessage("PawBuddy is currently resting. Please feel free to explore our pets in the Adopt tab!");
+        });
+    }
 });

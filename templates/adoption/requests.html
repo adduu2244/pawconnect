@@ -1,0 +1,85 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header Title Matching Mobile Mockup -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold display-6 mb-1">My Requests 📋</h2>
+                    <p class="text-muted mb-0">Track your adoption application status in real time</p>
+                </div>
+                <a href="{{ url_for('browse_pets') }}" class="btn btn-outline-teal rounded-pill btn-sm fw-bold px-3 py-2">
+                    <i class="fas fa-plus me-1"></i> Apply for Pet
+                </a>
+            </div>
+
+            <!-- Tab Pills (All, Adoption) matching Mobile Screen -->
+            <div class="d-flex gap-2 mb-4">
+                <button class="btn btn-sm px-4 py-2 rounded-pill fw-bold btn-tab-active" id="tab-all">All</button>
+                <button class="btn btn-sm px-4 py-2 rounded-pill fw-bold btn-tab-inactive" id="tab-adoption">Adoption</button>
+            </div>
+
+            <!-- Requests List -->
+            {% if requests %}
+                <div class="d-flex flex-column gap-3">
+                    {% for req in requests %}
+                        <div class="request-item-card p-3 p-md-4 bg-white rounded-4 border shadow-sm transition-hover">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                                <!-- Pet Avatar and Info -->
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="{{ req.pet.image_url }}" alt="{{ req.pet.name }}" class="request-pet-avatar rounded-3 object-fit-cover shadow-sm">
+                                    <div>
+                                        <h5 class="fw-bold mb-1 text-dark">{{ req.pet.name }}</h5>
+                                        <p class="text-muted small mb-0">
+                                            {{ req.pet.species }} | {{ req.pet.age_display }} | {{ req.pet.gender }}
+                                        </p>
+                                        <small class="text-muted">Applied on: {{ req.created_at.strftime('%b %d, %Y') }}</small>
+                                    </div>
+                                </div>
+
+                                <!-- Status Badge Matching Poster (Pending in Amber, Approved in Green, Rejected in Red) -->
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="text-end">
+                                        <span class="small text-muted d-block mb-1">Status:</span>
+                                        <span class="status-badge-exact badge-status-{{ req.status|lower }}">
+                                            {% if req.status|lower == 'pending' %}
+                                                <i class="fas fa-clock me-1"></i> Pending
+                                            {% elif req.status|lower in ['approved', 'completed'] %}
+                                                <i class="fas fa-check-circle me-1"></i> Approved
+                                            {% elif req.status|lower == 'rejected' %}
+                                                <i class="fas fa-times-circle me-1"></i> Rejected
+                                            {% else %}
+                                                {{ req.status }}
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <a href="{{ url_for('track_adoption', request_id=req.id) }}" class="btn btn-light btn-sm rounded-circle p-2" title="View Full Timeline" style="width: 36px; height: 36px;">
+                                        <i class="fas fa-chevron-right text-muted"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Expandable Info if Review Notes exist -->
+                            {% if req.review_notes %}
+                                <div class="mt-3 pt-3 border-top small bg-warm-cream p-2 rounded-3 text-secondary">
+                                    <strong><i class="fas fa-comment-dots text-teal me-1"></i> Notes from Review Team:</strong>
+                                    {{ req.review_notes }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="p-5 text-center bg-white rounded-4 border shadow-sm">
+                    <i class="fas fa-clipboard-list text-muted display-4 mb-3"></i>
+                    <h4>No adoption requests yet</h4>
+                    <p class="text-muted small">You haven't submitted any adoption applications yet. Browse our lovely pets and send your first request!</p>
+                    <a href="{{ url_for('browse_pets') }}" class="btn btn-teal rounded-pill px-4 py-2 mt-2">Browse Pets</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

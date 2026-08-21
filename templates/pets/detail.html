@@ -1,78 +1,106 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
+
 {% block content %}
-<div class="container py-4">
-    <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb small">
-            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ url_for('browse_pets') }}">Browse Pets</a></li>
-            <li class="breadcrumb-item active" aria-current="page">{{ pet.name }}</li>
-        </ol>
-    </nav>
+<div class="container py-4 py-lg-5">
+    <div class="mb-4">
+        <a href="{{ url_for('browse_pets') }}" class="btn btn-outline-custom btn-sm rounded-pill px-3 py-2 fw-semibold">
+            <i class="fas fa-arrow-left me-1"></i> Back to All Pets
+        </a>
+    </div>
 
-    <div class="row g-4">
-        <div class="col-lg-5">
-            <div class="card card-custom overflow-hidden sticky-top" style="top: 80px;">
-                <div style="height: 380px; position: relative; overflow: hidden;">
-                    <img src="{{ pet.image_url }}" alt="{{ pet.name }}" class="w-100 h-100" style="object-fit: cover; object-position: center 25%;">
-                    <span class="pet-status-badge badge-{{ pet.status }}">{{ pet.status }}</span>
+    <div class="row g-4 align-items-start">
+        <!-- Pet Image & Gallery -->
+        <div class="col-lg-6">
+            <div class="pet-detail-card shadow-sm p-3 bg-white rounded-4 border">
+                <div class="position-relative overflow-hidden rounded-4 mb-3">
+                    <img src="{{ pet.image_url }}" alt="{{ pet.name }}" class="w-100 object-fit-cover rounded-4" style="max-height: 480px; width: 100%;">
+                    <span class="pet-species-pill">{{ pet.species }}</span>
+                    <span class="pet-status-pill status-{{ pet.status }}">{{ pet.status }}</span>
                 </div>
-                <div class="p-4 bg-white">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h2 class="fw-bold text-dark mb-0">{{ pet.name }}</h2>
-                        <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill">{{ pet.species }}</span>
-                    </div>
 
-                    <div class="row g-2 text-center small mb-3">
-                        <div class="col-4"><div class="p-2 bg-light rounded-3 border"><span class="text-muted d-block">Breed</span><strong>{{ pet.breed }}</strong></div></div>
-                        <div class="col-4"><div class="p-2 bg-light rounded-3 border"><span class="text-muted d-block">Age</span><strong>{{ pet.age_display }}</strong></div></div>
-                        <div class="col-4"><div class="p-2 bg-light rounded-3 border"><span class="text-muted d-block">Gender</span><strong>{{ pet.gender }}</strong></div></div>
+                <!-- Quick Attribute Badges -->
+                <div class="row g-2 text-center">
+                    <div class="col-4">
+                        <div class="p-2 rounded-3 bg-light border">
+                            <div class="text-muted small">Age</div>
+                            <div class="fw-bold text-dark">{{ pet.age_display }}</div>
+                        </div>
                     </div>
-
-                    {% if pet.status == 'available' %}
-                        <a href="{{ url_for('apply_adoption', pet_id=pet.id) }}" class="btn btn-success btn-lg w-100 rounded-pill fw-bold shadow">
-                            <i class="fas fa-heart me-2"></i> Submit Adoption Request
-                        </a>
-                    {% else %}
-                        <button class="btn btn-secondary btn-lg w-100 rounded-pill fw-bold" disabled>
-                            Currently {{ pet.status|capitalize }}
-                        </button>
-                    {% endif %}
+                    <div class="col-4">
+                        <div class="p-2 rounded-3 bg-light border">
+                            <div class="text-muted small">Gender</div>
+                            <div class="fw-bold text-dark">{{ pet.gender }}</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2 rounded-3 bg-light border">
+                            <div class="text-muted small">Size</div>
+                            <div class="fw-bold text-dark">{{ pet.size }}</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-lg-7">
-            <div class="card card-custom p-4 mb-4">
-                <h4 class="fw-bold text-dark mb-3"><i class="fas fa-book-open text-primary me-2"></i> About {{ pet.name }}</h4>
-                <p class="text-secondary mb-4">{{ pet.description }}</p>
-
-                <h6 class="fw-bold text-dark mb-2">Behavior & Temperament</h6>
-                <div class="d-flex flex-wrap gap-2 mb-3">
-                    <span class="badge bg-light text-dark border p-2"><i class="fas fa-child text-success me-1"></i> Kids: {{ 'Yes' if pet.good_with_kids else 'Adult Home' }}</span>
-                    <span class="badge bg-light text-dark border p-2"><i class="fas fa-paw text-primary me-1"></i> Pets: {{ 'Yes' if pet.good_with_pets else 'Only Pet' }}</span>
-                    <span class="badge bg-light text-dark border p-2"><i class="fas fa-bolt text-warning me-1"></i> Energy: {{ pet.energy_level }}</span>
-                    <span class="badge bg-light text-dark border p-2"><i class="fas fa-ruler text-info me-1"></i> Size: {{ pet.size }}</span>
+        <!-- Pet Profile Information & Adopt CTA -->
+        <div class="col-lg-6">
+            <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h1 class="display-6 fw-bold mb-0">{{ pet.name }}</h1>
+                    <span class="badge bg-teal-subtle text-teal px-3 py-2 rounded-pill fw-bold">{{ pet.breed }}</span>
                 </div>
-            </div>
 
-            <div class="card card-custom p-4 mb-4">
-                <h4 class="fw-bold text-dark mb-3"><i class="fas fa-heartbeat text-danger me-2"></i> Health & Medical Information</h4>
-                <div class="row g-3">
-                    <div class="col-md-6"><div class="p-3 bg-light rounded-3 border"><div class="small text-muted mb-1">Vaccination</div><strong class="text-success"><i class="fas fa-syringe me-1"></i> {{ pet.vaccination_status }}</strong></div></div>
-                    <div class="col-md-6"><div class="p-3 bg-light rounded-3 border"><div class="small text-muted mb-1">Special Needs</div><strong>{{ pet.special_needs or 'None' }}</strong></div></div>
-                    <div class="col-12"><div class="p-3 bg-light rounded-3 border"><div class="small text-muted mb-1">Medical Record</div><p class="small text-secondary mb-0">{{ pet.medical_history or 'Dewormed, anti-rabies given, clear vitals.' }}</p></div></div>
+                <div class="text-muted mb-4 d-flex align-items-center gap-2">
+                    <span><i class="fas fa-paw text-coral me-1"></i> {{ pet.species }}</span>
+                    <span>•</span>
+                    <span><i class="fas fa-palette text-teal me-1"></i> {{ pet.color }}</span>
                 </div>
-            </div>
 
-            <div class="card card-custom p-4">
-                <h4 class="fw-bold text-dark mb-3"><i class="fas fa-hospital text-success me-2"></i> Guardian Shelter</h4>
-                <div class="d-flex align-items-center gap-3">
-                    <div class="bg-primary-subtle text-primary p-3 rounded-circle fs-3"><i class="fas fa-shield-alt"></i></div>
-                    <div>
-                        <h5 class="fw-bold mb-1">{{ pet.shelter.name if pet.shelter else 'PawConnect Shelter' }}</h5>
-                        <p class="text-muted small mb-1"><i class="fas fa-map-marker-alt text-danger me-1"></i> {{ pet.shelter.address if pet.shelter else 'Mumbai, Maharashtra' }}</p>
-                        <p class="text-muted small mb-0"><i class="fas fa-phone text-success me-1"></i> {{ pet.shelter.phone if pet.shelter else '+91 98200 12345' }}</p>
+                <h5 class="fw-bold mb-2">About {{ pet.name }}</h5>
+                <p class="text-secondary lead" style="font-size: 1.05rem;">{{ pet.description }}</p>
+
+                <!-- Health & Behavioral Highlights -->
+                <div class="p-3 bg-warm-cream rounded-4 mb-4 border">
+                    <h6 class="fw-bold text-dark mb-3"><i class="fas fa-heartbeat text-danger me-2"></i> Health &amp; Personality Card</h6>
+                    <div class="row g-2 small">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="fas fa-syringe text-teal"></i>
+                                <span><strong>Vaccination:</strong> {{ pet.vaccination_status }}</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="fas fa-bolt text-warning"></i>
+                                <span><strong>Energy Level:</strong> {{ pet.energy_level }}</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fas fa-child text-primary"></i>
+                                <span><strong>Good with Kids:</strong> {% if pet.good_with_kids %}Yes, very gentle{% else %}Adults preferred{% endif %}</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fas fa-dog text-coral"></i>
+                                <span><strong>Good with Pets:</strong> {% if pet.good_with_pets %}Yes, friendly{% else %}Prefers solo home{% endif %}</span>
+                            </div>
+                        </div>
                     </div>
+                </div>
+
+                {% if pet.medical_history %}
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-dark mb-1"><i class="fas fa-notes-medical text-teal me-2"></i> Medical Details</h6>
+                        <p class="text-muted small mb-0">{{ pet.medical_history }}</p>
+                    </div>
+                {% endif %}
+
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('apply_adoption', pet_id=pet.id) }}" class="btn btn-teal btn-lg rounded-pill py-3 fw-bold shadow-sm">
+                        <i class="fas fa-heart me-2"></i> Apply to Adopt {{ pet.name }}
+                    </a>
                 </div>
             </div>
         </div>
